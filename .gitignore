@@ -1,9 +1,4 @@
-# Unterlagen bleiben lokal, gesichert über das Backup in kp-claude
-/README.md
-/DESIGN.md
-/notizen.md
-/docs/
-
-# Lokales und Secrets
-.claude/
+# Nur App-Dateien. Sie kommen per 01_projects/git-sync aus kp-claude.
 .env
+.claude/
+node_modules/
