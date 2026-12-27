@@ -1,0 +1,9 @@
+# Unterlagen bleiben lokal, gesichert über das Backup in kp-claude
+/README.md
+/DESIGN.md
+/notizen.md
+/docs/
+
+# Lokales und Secrets
+.claude/
+.env
