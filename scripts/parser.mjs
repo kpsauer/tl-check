@@ -1,0 +1,93 @@
+// Liest die Termine aus dem HTML einer Kursseite. Reine Textarbeit, ohne DOM und ohne Netz.
+// Aufbau je Kurs: "Kursnummer N", Zeilen "Sa. 20.02. & So. 21.02.2027 (Freiwasser, von ...", Buchen-Knopf mit Artikel.
+
+const NAMEN = { nbsp: ' ', amp: '&', quot: '"', lt: '<', gt: '>' };
+const entschluessle = s => s.replace(/&(#\d+|[a-z]+);/gi, (ganz, n) =>
+  n[0] === '#' ? String.fromCodePoint(Number(n.slice(1))) : NAMEN[n] ?? ganz);
+
+// Aus dem HTML werden Textzeilen, jeder Buchen-Knopf wird zur Zeile ##Artikel##
+function zeilenVon(html) {
+  const skus = {};
+  const text = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<a\b[^>]*?\sdata-product_id="(\d+)"[^>]*>[\s\S]*?<\/a>/g, (knopf, id) => {
+      skus[id] = entschluessle(knopf.match(/data-product_sku="([^"]*)"/)?.[1] ?? '');
+      return `\n##${id}##\n`;
+    })
+    .replace(/<br\s*\/?>|<\/p>/gi, '\n').replace(/<[^>]*>/g, '');
+  const zeilen = entschluessle(text).split('\n').map(z => z.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  return { zeilen, skus };
+}
+
+const DATUM = /(\d{1,2})\.(\d{1,2})\b\.?(\d{4})?/g;
+const BEZEICHNUNG = /\(\s*([^,()]+?)\s*(?:,|\svon\b|\))/;
+
+// Die Daten einer Zeile. Das Jahr steht nur beim letzten, die früheren erben es.
+function datenDer(zeile) {
+  const treffer = [...zeile.matchAll(DATUM)];
+  let jahr = null, monatDanach = 0;
+  return treffer.reverse().map(([, t, m, j]) => {
+    const tag = Number(t), monat = Number(m);
+    if (j) jahr = Number(j);
+    else if (jahr && monat > monatDanach) jahr--; // 31.12. und 01.01.2028
+    monatDanach = monat;
+    const d = new Date(jahr, monat - 1, tag);
+    if (!jahr || d.getMonth() !== monat - 1 || d.getDate() !== tag) return null;
+    return `${jahr}-${String(monat).padStart(2, '0')}-${String(tag).padStart(2, '0')}`;
+  }).reverse();
+}
+
+// Erst alle Daten je Bezeichnung über alle Zeilen sammeln, dann auf die Blöcke verteilen
+function termineAus(zeilen, zuordnung) {
+  const gesammelt = new Map();
+  for (const zeile of zeilen) {
+    const name = zeile.match(BEZEICHNUNG)?.[1];
+    const daten = datenDer(name ? zeile.slice(0, zeile.indexOf('(')) : zeile);
+    // Preis, "Ferienkurs" und ähnliches. Eine bekannte Bezeichnung ohne Datum wäre aber ein halber Kurs.
+    const unvollstaendig = Object.hasOwn(zuordnung, name ?? '') && (!daten.length || (daten.length < 2 && zeile.slice(0, zeile.indexOf('(')).includes('&')));
+    if (unvollstaendig) return { fehler: `Datum nicht lesbar: ${zeile}` };
+    if (!daten.length) continue;
+    if (!name) return { fehler: `Datum ohne Bezeichnung: ${zeile}` };
+    if (daten.includes(null)) return { fehler: `Datum nicht lesbar: ${zeile}` };
+    gesammelt.set(name, [...(gesammelt.get(name) ?? []), ...daten]);
+  }
+  if (!gesammelt.size) return { fehler: 'kein Termin gefunden' };
+  const termine = {};
+  for (const [name, daten] of gesammelt) {
+    if (!Object.hasOwn(zuordnung, name)) return { fehler: `unbekannte Bezeichnung "${name}"` };
+    const bloecke = zuordnung[name];
+    if (daten.length !== bloecke.length && daten.length !== 1) return { fehler: `${daten.length} Daten für "${name}"` };
+    bloecke.forEach((id, i) => { termine[id] = daten[daten.length === 1 ? 0 : i]; });
+  }
+  return { termine };
+}
+
+export function parseKurse(html, zuordnung, badges = []) {
+  const { zeilen, skus } = zeilenVon(html), kurse = [], fehler = [];
+  let offen = null, marken = 0, nummern = 0;
+  for (const zeile of zeilen) {
+    const nr = zeile.match(/Kursnummer\s*(\d+)/)?.[1];
+    const artikel = zeile.match(/^##(\d+)##$/)?.[1];
+    if (nr) {
+      nummern++;
+      if (offen) fehler.push(`Kurs ${offen.nr}: kein Buchen-Knopf`);
+      offen = { nr: Number(nr), zeilen: [] };
+    } else if (artikel) {
+      marken++;
+      if (!offen) continue;
+      const r = termineAus(offen.zeilen, zuordnung);
+      if (r.fehler) fehler.push(`Kurs ${offen.nr}: ${r.fehler}`);
+      else {
+        const eigene = badges.filter(b => offen.zeilen.includes(b));
+        kurse.push({ nr: offen.nr, artikel, sku: skus[artikel], ...(eigene.length && { badges: eigene }), termine: r.termine });
+      }
+      offen = null;
+    } else offen?.zeilen.push(zeile);
+  }
+  if (offen) fehler.push(`Kurs ${offen.nr}: kein Buchen-Knopf`);
+  if (nummern !== marken) fehler.push(`${nummern} Kursnummern, aber ${marken} Buchen-Knöpfe`);
+  if (!nummern && !marken) fehler.push('Keine Kurse auf der Seite gefunden');
+  // Typ, Jahr und Artikel erkennen den Kurs wieder, die Kombination muss eindeutig sein
+  const schluessel = kurse.map(k => `${k.artikel} (${Object.values(k.termine).sort()[0].slice(0, 4)})`);
+  for (const s of new Set(schluessel.filter((s, i) => schluessel.indexOf(s) !== i))) fehler.push(`Artikel ${s} doppelt`);
+  return { kurse, fehler };
+}

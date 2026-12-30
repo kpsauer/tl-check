@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { lauf } from '../scripts/einlesen.mjs';
+
+const QUELLEN = [{ typ: 'owd', url: 'https://example.invalid/owd', zuordnung: { Theorie: ['theorie'] } }];
+const seite = (...nrn) => nrn.map(nr =>
+  `<p>Kursnummer ${nr}</p><p>So. 1${nr}.02.2027 (Theorie, von 9)</p><a data-product_id="35${nr}">x</a>`).join('');
+const JETZT = new Date('2027-01-02T10:00:00Z');
+const ALT = { quellen: { owd: { gelesen: '2027-01-01T06:00:00.000Z', fehler: null, kurse: [{ nr: 9 }] } } };
+const lies = (holen, alt = ALT) => lauf(QUELLEN, alt, holen, JETZT).then(r => r.quellen.owd);
+
+test('Erfolg schreibt gelesen neu, auch ohne Änderung', async () => {
+  const erst = await lauf(QUELLEN, { quellen: {} }, async () => seite(1), JETZT);
+  const q = await lies(async () => seite(1), { quellen: { owd: { ...erst.quellen.owd, gelesen: '2026-12-01T00:00:00.000Z' } } });
+  assert.equal(q.gelesen, '2027-01-02T10:00:00.000Z');
+  assert.equal(q.fehler, null);
+  assert.deepEqual(q.kurse.map(k => k.nr), [1]);
+});
+
+test('Abruf schlägt fehl: alte Kurse und altes gelesen bleiben, fehler gesetzt', async () => {
+  const q = await lies(async () => { throw new Error('HTTP 503'); });
+  assert.deepEqual(q, { ...ALT.quellen.owd, fehler: 'HTTP 503' });
+});
+
+test('null Kurse gelten als Fehler', async () => {
+  const q = await lies(async () => '<p>Wartung</p>');
+  assert.equal(q.gelesen, ALT.quellen.owd.gelesen);
+  assert.deepEqual(q.kurse, ALT.quellen.owd.kurse);
+  assert.ok(q.fehler);
+});
+
+test('Teilfehler: Quelle wird nicht übernommen, alter Stand bleibt', async () => {
+  const q = await lies(async () => seite(1) + '<p>Kursnummer 2</p><a data-product_id="352">x</a>');
+  assert.deepEqual(q.kurse, ALT.quellen.owd.kurse);
+  assert.match(q.fehler, /2/);
+});
+
+test('nie gelesen und Fehler: leer, ohne Zeitstempel', async () => {
+  const q = await lies(async () => { throw new Error('weg'); }, { quellen: {} });
+  assert.deepEqual(q, { gelesen: null, fehler: 'weg', kurse: [] });
+});
+
+test('Badges der Quelle kommen beim Parser an', async () => {
+  const quellen = [{ ...QUELLEN[0], badges: ['Ferienkurs'] }];
+  const html = '<p>Kursnummer 1</p><p>Ferienkurs</p><p>So. 14.02.2027 (Theorie, von 9)</p><a data-product_id="351">x</a>';
+  const r = await lauf(quellen, { quellen: {} }, async () => html, JETZT);
+  assert.deepEqual(r.quellen.owd.kurse[0].badges, ['Ferienkurs']);
+});

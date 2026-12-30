@@ -1,0 +1,887 @@
+[
+ {
+  "id": "owd",
+  "kurz": "OWD",
+  "name": "Open Water Diver",
+  "gruppe": "Kurse",
+  "vorlaeufig": true,
+  "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "owd-vor-1", "text": "Kursablauf, Brevet und Gesundheit erklärt"},
+     {"id": "owd-vor-2", "text": "Tauchtauglichkeit liegt vor"},
+     {"id": "owd-vor-3", "text": "Schwimmnachweis"},
+     {"id": "owd-vor-6", "text": "Minderjährige: Einverständnis"},
+     {"id": "owd-vor-4", "text": "Record Card angelegt"},
+     {"id": "owd-vor-5", "text": "Datenschutz unterschrieben"}
+    ]
+   },
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": [
+     {"id": "owd-theorie-1", "text": "Ausrüstung und Physik"},
+     {"id": "owd-theorie-2", "text": "Tabellen, Computer, Planung"},
+     {"id": "owd-theorie-3", "text": "Medizin, Psyche, Erste Hilfe, HLW"},
+     {"id": "owd-theorie-4", "text": "Umgebung, Wetter, Umwelt, unbekannte Gewässer"},
+     {"id": "owd-theorie-5", "text": "Probleme an Oberfläche und unter Wasser"},
+     {"id": "owd-theorie-6", "text": "Prüfung geschrieben"}
+    ]
+   },
+   {
+    "id": "pool",
+    "titel": "Pool",
+    "datum": true,
+    "punkte": [
+     {"id": "owd-pool-1", "text": "Ausrüstung montieren, prüfen, pflegen"},
+     {"id": "owd-pool-9", "text": "Buddy-System, Handzeichen, Instrumente"},
+     {"id": "owd-pool-2", "text": "Ein-/Ausstieg, Ab-/Auftauchen, Druckausgleich"},
+     {"id": "owd-pool-10", "text": "Schnorcheln und Regler ausblasen ohne Maske"},
+     {"id": "owd-pool-4", "text": "Regler wiedererlangen und ausblasen"},
+     {"id": "owd-pool-6", "text": "Maske ausblasen, ab- und aufsetzen"},
+     {"id": "owd-pool-5", "text": "Alternative Luftversorgung, Geber und Nehmer"},
+     {"id": "owd-pool-7", "text": "Tarieren, Pivotieren"},
+     {"id": "owd-pool-8", "text": "Gerät und Blei unter Wasser ab- und anlegen"}
+    ]
+   },
+   {
+    "id": "fw12",
+    "titel": "Freiwasser TG 1+2",
+    "datum": true,
+    "punkte": [
+     {"id": "owd-fw12-1", "text": "Briefing"},
+     {"id": "owd-fw12-9", "text": "Ausrüstung montieren, prüfen, versorgen"},
+     {"id": "owd-fw12-10", "text": "Buddy-System und Buddy Check"},
+     {"id": "owd-fw12-11", "text": "Handzeichen, Instrumente"},
+     {"id": "owd-fw12-2", "text": "Ein-/Ausstieg, Bleicheck, Ab-/Auftauchen, Druckausgleich"},
+     {"id": "owd-fw12-12", "text": "Schnorcheln und Regler ausblasen"},
+     {"id": "owd-fw12-4", "text": "Regler wiedererlangen und ausblasen"},
+     {"id": "owd-fw12-6", "text": "Maske ausblasen, ab- und aufsetzen"},
+     {"id": "owd-fw12-13", "text": "Tarieren und Tauchen"},
+     {"id": "owd-fw12-5", "text": "Alternative Luftversorgung, Geber und Nehmer"},
+     {"id": "owd-fw12-8", "text": "Debriefing und Feedback"}
+    ]
+   },
+   {
+    "id": "fw34",
+    "titel": "Freiwasser TG 3+4",
+    "datum": true,
+    "punkte": [
+     {"id": "owd-fw34-9", "text": "Briefing"},
+     {"id": "owd-fw34-10", "text": "Schnorcheln in voller Ausrüstung"},
+     {"id": "owd-fw34-11", "text": "Orientierung mit natürlichen Merkmalen"},
+     {"id": "owd-fw34-2", "text": "Aufstieg mit alternativer Luft"},
+     {"id": "owd-fw34-4", "text": "Schieben und Ziehen"},
+     {"id": "owd-fw34-5", "text": "Boje setzen zeigen"},
+     {"id": "owd-fw34-3", "text": "Aufstieg aus max. 10 m, 1 Min. Stopp auf 5 m"},
+     {"id": "owd-fw34-8", "text": "Debriefing, Feedback, Logbuch"}
+    ]
+   },
+   {
+    "id": "cmas",
+    "titel": "CMAS 1*",
+    "datum": false,
+    "option": "cmas",
+    "punkte": [
+     {"id": "owd-cmas-1", "text": "Zusatztauchgang"},
+     {"id": "owd-cmas-3", "text": "30 s Zeittauchen, ca. 10 m"},
+     {"id": "owd-cmas-2", "text": "ABC-Teil"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "owd-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "owd-ende-2", "text": "Record Card unterschrieben und gestempelt"},
+     {"id": "owd-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
+   }
+  ],
+  "info": {
+   "an": true,
+   "text": "Max. 18 m, unter 15 Jahren 12 m. Nullzeit. Max. 3 TG am Tag, 2 Aufstiege je TG. Ratio max. 8:1.\nBriefing: Platz, Plan, Zeichen, Gruppen, Stopps, Notfall."
+  }
+ },
+ {
+  "id": "aowd",
+  "kurz": "AOWD",
+  "name": "Advanced Open Water Diver",
+  "gruppe": "Kurse",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "md",
+  "kurz": "MD",
+  "name": "Master Diver",
+  "gruppe": "Kurse",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "dl",
+  "kurz": "DL",
+  "name": "Dive Leader",
+  "gruppe": "Kurse",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "dsd",
+  "kurz": "DSD",
+  "name": "Discover Scuba Diving",
+  "gruppe": "Intro",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "try",
+  "kurz": "TRY",
+  "name": "Try Scuba Diving",
+  "gruppe": "Intro",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "ref",
+  "kurz": "REF",
+  "name": "Refresher",
+  "gruppe": "Intro",
+  "vorlaeufig": true,
+  "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "ref-vor-1", "text": "Kursablauf erklärt"},
+     {"id": "ref-vor-2", "text": "(Junior) OWD oder gleichwertig liegt vor"},
+     {"id": "ref-vor-3", "text": "Tauchtauglichkeit liegt vor"},
+     {"id": "ref-vor-4", "text": "Minderjährige: Einverständnis"},
+     {"id": "ref-vor-5", "text": "Record Card angelegt"},
+     {"id": "ref-vor-6", "text": "Datenschutz unterschrieben"}
+    ]
+   },
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": [
+     {"id": "ref-theorie-1", "text": "Ausrüstung: Bestandteile, Montage, Bedienung"},
+     {"id": "ref-theorie-2", "text": "Tauchphysik: Druck, Gase, Tarieren"},
+     {"id": "ref-theorie-3", "text": "Tauchmedizin: Druckausgleich, Barotrauma, DCS, AGE, Dehydratation"},
+     {"id": "ref-theorie-4", "text": "Planung, Computer, Umweltschutz"},
+     {"id": "ref-theorie-5", "text": "Handzeichen und Problemmanagement"},
+     {"id": "ref-theorie-6", "text": "Kurztest"}
+    ]
+   },
+   {
+    "id": "pool",
+    "titel": "Pool",
+    "datum": true,
+    "punkte": [
+     {"id": "ref-pool-1", "text": "Ausrüstung montieren, prüfen, anlegen"},
+     {"id": "ref-pool-2", "text": "Buddy Check und Einstieg ins Wasser"},
+     {"id": "ref-pool-3", "text": "Regler wiedererlangen und ausblasen"},
+     {"id": "ref-pool-4", "text": "Alternative Luftversorgung, Geber und Nehmer"},
+     {"id": "ref-pool-5", "text": "Maske ausblasen, ab- und aufsetzen"},
+     {"id": "ref-pool-6", "text": "Tarieren, Pivotieren"},
+     {"id": "ref-pool-7", "text": "Auftauchen und Ausstieg"},
+     {"id": "ref-pool-8", "text": "Ausrüstung versorgen"},
+     {"id": "ref-pool-9", "text": "Debriefing und Feedback"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "ref-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "ref-ende-2", "text": "Record Card unterschrieben und gestempelt"},
+     {"id": "ref-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
+   }
+  ],
+  "info": {
+   "an": true,
+   "text": "Ab 10 Jahren, Brevet ab OWD oder vergleichbar.\nFreiwasser auf Wunsch je nach Jahreszeit: Abtauchen mit Kontrollstopp, Poolübungen in mind. 5 m, Aufstieg mit Sicherheitsstopp auf 5 m."
+  }
+ },
+ {
+  "id": "snk",
+  "kurz": "SNK",
+  "name": "Snorkeling",
+  "gruppe": "Intro",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "nav",
+  "kurz": "NAV",
+  "name": "Navigation",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "pb",
+  "kurz": "PB",
+  "name": "Perfect Buoyancy",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "deep",
+  "kurz": "DEEP",
+  "name": "Deep Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "sr",
+  "kurz": "S&R",
+  "name": "Stress & Rescue",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "dgm",
+  "kurz": "DGM",
+  "name": "Dive Group Management",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "nx",
+  "kurz": "NX",
+  "name": "Nitrox Basic",
+  "gruppe": "Specialties",
+  "vorlaeufig": true,
+  "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "nx-vor-1", "text": "Kursablauf und Brevet erklärt"},
+     {"id": "nx-vor-2", "text": "(Junior) OWD oder gleichwertig liegt vor"},
+     {"id": "nx-vor-3", "text": "Tauchtauglichkeit liegt vor"},
+     {"id": "nx-vor-4", "text": "Minderjährige: Einverständnis"},
+     {"id": "nx-vor-5", "text": "Record Card angelegt"},
+     {"id": "nx-vor-6", "text": "Datenschutz unterschrieben"}
+    ]
+   },
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": [
+     {"id": "nx-theorie-1", "text": "Sauerstoffproblematik und physiologische Folgen"},
+     {"id": "nx-theorie-2", "text": "MOD berechnen"},
+     {"id": "nx-theorie-3", "text": "Stickstoffproblematik, Henry, EAD"},
+     {"id": "nx-theorie-4", "text": "Nitroxtabellen und Tauchcomputer"},
+     {"id": "nx-theorie-5", "text": "Ausrüstung"},
+     {"id": "nx-theorie-6", "text": "Gesetzliche Grundlagen"},
+     {"id": "nx-theorie-7", "text": "Gasanalyse, Kennzeichnung, Kontrollblätter"},
+     {"id": "nx-theorie-8", "text": "Notfallmanagement"},
+     {"id": "nx-theorie-9", "text": "Prüfung geschrieben"}
+    ]
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": [
+     {"id": "nx-praxis-1", "text": "Nitroxgemisch analysieren"},
+     {"id": "nx-praxis-2", "text": "Flasche kennzeichnen"},
+     {"id": "nx-praxis-3", "text": "MOD bestimmen und Tauchgang planen"},
+     {"id": "nx-praxis-4", "text": "Tauchgangliste erstellen"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "nx-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "nx-ende-2", "text": "Record Card unterschrieben und gestempelt"},
+     {"id": "nx-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
+   }
+  ],
+  "info": {
+   "an": true,
+   "text": "Ab 15 Jahren, Junior ab 12 nur mit erwachsenem Nitrox-Taucher.\nMax. 40 % Sauerstoff, max. pO2 1,4 bar."
+  }
+ },
+ {
+  "id": "dry",
+  "kurz": "DRY",
+  "name": "Dry Suit Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "night",
+  "kurz": "NIGHT",
+  "name": "Night Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "afa",
+  "kurz": "AFA",
+  "name": "Advanced First Aid",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "env",
+  "kurz": "ENV",
+  "name": "Environmental Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "alt",
+  "kurz": "ALT",
+  "name": "Altitude Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "uwp",
+  "kurz": "UWP",
+  "name": "Underwater Photographer",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "eq",
+  "kurz": "EQ",
+  "name": "Equipment",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "sco",
+  "kurz": "SCO",
+  "name": "Scooter",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "srec",
+  "kurz": "S&Rc",
+  "name": "Search & Recovery",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "ffm",
+  "kurz": "FFM",
+  "name": "Full Face Mask",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "drift",
+  "kurz": "DRIFT",
+  "name": "Drift Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "river",
+  "kurz": "RIVER",
+  "name": "River Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "wreck",
+  "kurz": "WRECK",
+  "name": "Wreck Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "cav",
+  "kurz": "CAV",
+  "name": "Ocean Cavern Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "ice",
+  "kurz": "ICE",
+  "name": "Ice Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ },
+ {
+  "id": "side",
+  "kurz": "SIDE",
+  "name": "Sidemount Diving",
+  "gruppe": "Specialties",
+  "bloecke": [
+   {
+    "id": "theorie",
+    "titel": "Theorie",
+    "datum": true,
+    "punkte": []
+   },
+   {
+    "id": "praxis",
+    "titel": "Praxis",
+    "datum": true,
+    "punkte": []
+   }
+  ],
+  "info": {
+   "an": false,
+   "text": ""
+  }
+ }
+]

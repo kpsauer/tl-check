@@ -1,0 +1,13 @@
+[
+  {
+    "typ": "owd",
+    "url": "https://www.divesport.de/kurs/open-water-diver/",
+    "zuordnung": { "Theorie": ["theorie"], "Theorie & Pool": ["theorie", "pool"], "Pool": ["pool"], "Freiwasser": ["fw12", "fw34"] },
+    "badges": ["Ferienkurs"]
+  },
+  {
+    "typ": "nx",
+    "url": "https://www.divesport.de/kurs/nitroxkurs/",
+    "zuordnung": { "Theorie & Praxis": ["theorie", "praxis"] }
+  }
+]
