@@ -1,7 +1,7 @@
 {
  "quellen": {
   "owd": {
-   "gelesen": "2026-12-30T23:39:59.375Z",
+   "gelesen": "2026-12-31T18:43:55.936Z",
    "fehler": null,
    "kurse": [
     {
@@ -159,7 +159,7 @@
    ]
   },
   "nx": {
-   "gelesen": "2026-12-30T23:39:59.375Z",
+   "gelesen": "2026-12-31T18:43:55.936Z",
    "fehler": null,
    "kurse": [
     {
@@ -205,6 +205,66 @@
      "termine": {
       "theorie": "2027-11-18",
       "praxis": "2027-11-18"
+     }
+    }
+   ]
+  },
+  "dry": {
+   "gelesen": "2026-12-31T18:43:55.936Z",
+   "fehler": null,
+   "kurse": [
+    {
+     "artikel": "4680",
+     "sku": "Trocki 1",
+     "termine": {
+      "theorie": "2027-01-10",
+      "praxis": "2027-01-10"
+     }
+    },
+    {
+     "artikel": "4682",
+     "sku": "Trocki 2",
+     "termine": {
+      "theorie": "2027-04-10",
+      "praxis": "2027-04-10"
+     }
+    },
+    {
+     "artikel": "4684",
+     "sku": "Trocki 3",
+     "termine": {
+      "theorie": "2027-05-09",
+      "praxis": "2027-05-09"
+     }
+    },
+    {
+     "artikel": "4686",
+     "sku": "Trocki 4",
+     "termine": {
+      "theorie": "2027-07-11",
+      "praxis": "2027-07-11"
+     }
+    }
+   ]
+  },
+  "ice": {
+   "gelesen": "2026-12-31T18:43:55.936Z",
+   "fehler": null,
+   "kurse": [
+    {
+     "artikel": "3961",
+     "sku": "Eistauchen Urisee 1",
+     "termine": {
+      "theorie": "2027-01-22",
+      "praxis": "2027-01-23"
+     }
+    },
+    {
+     "artikel": "4979",
+     "sku": "Eistauchen Urisee 2",
+     "termine": {
+      "theorie": "2027-02-05",
+      "praxis": "2027-02-06"
      }
     }
    ]
