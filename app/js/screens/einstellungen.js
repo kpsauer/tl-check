@@ -34,10 +34,10 @@ export function zeige(host, ctx) {
   const z = ctx.zustand;
   host.innerHTML = `${nav({ zurueck: { href: '#/kurse', text: 'Kurse' } })}
     <div class="kopf"><h1>Einstellungen</h1></div>
-    <div class="karte">${[['grundlisten', 'Vorlagen je Kurstyp'], ['kurstypen', 'Meine Kurstypen'], ['einlesen', 'Kurse einlesen']]
+    <div class="karte menuekarte">${[['grundlisten', 'Vorlagen je Kurstyp'], ['kurstypen', 'Meine Kurstypen'], ['einlesen', 'Kurse einlesen']]
       .map(([ziel, name]) => `<a class="zeile menue" href="#/${ziel}"><span>${name}</span>${icon('rechts', 18)}</a>`).join('')}</div>
     <h2>Sommerhalbjahr (Pool mittwochs)</h2>
-    <div class="karte"><div id="von" data-label="Ab"></div><div id="bis" data-label="Bis"></div><div class="klein">Gilt für neu vorbelegte Termine. Bestehende Kurse bleiben.</div></div>
+    <div class="karte sommer"><div id="von" data-label="Ab"></div><div id="bis" data-label="Bis"></div><div class="klein hinweistext">Gilt für neu vorbelegte Termine. Bestehende Kurse bleiben.</div></div>
     <h2>Sicherung</h2>
     <div class="karte"><div class="klein">Alle Kurse, Haken und eigenen Listen dieses Geräts.</div>
       <button type="button" class="btn leise" id="export">Daten exportieren</button>

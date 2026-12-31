@@ -1,5 +1,5 @@
 // Grundlisten je Kurstyp ansehen und bearbeiten
-import { esc, nav, PFAD_EINSTELLUNGEN } from '../ui/html.js';
+import { esc, nav, PFAD_EINSTELLUNGEN, zahl, chevron } from '../ui/html.js';
 import { beiEsc } from '../ui/blatt.js';
 import { frage, melde, gruppenWahl } from '../ui/popup.js';
 import { typwahl } from '../ui/typwahl.js';
@@ -50,7 +50,7 @@ export function zeige(host, ctx) {
         ? leer({ icon: 'blatt', titel: 'Noch keine Punkte', text: 'Die Vorlage ist noch leer.', knopf: 'Punkte anlegen' })
         : leer({ icon: 'blatt', titel: 'Noch keine Abschnitte', text: 'Ein Abschnitt ist ein Teil des Kurses, zum Beispiel Theorie oder Pool.', knopf: 'Abschnitt anlegen' });
       liste.onclick = e => { if (e.target.closest('[data-tun]')) q('#edit').click(); };
-      liste.innerHTML = hinweis + bloecke.map(b => `<details class="karte"><summary><span>${esc(b.titel)}</span><span class="klein">${b.punkte.length}</span></summary>${b.punkte.map(p => `<div class="zeile">${esc(p.text)}</div>`).join('') || '<p class="klein">Noch keine Punkte.</p>'}</details>`).join('');
+      liste.innerHTML = hinweis + bloecke.map(b => `<details class="karte"><summary>${chevron()}<span class="t">${esc(b.titel)}</span>${zahl(b.punkte.length)}</summary>${b.punkte.map(p => `<div class="zeile">${esc(p.text)}</div>`).join('') || '<p class="klein">Noch keine Punkte.</p>'}</details>`).join('');
     }
     q('#infokarte').innerHTML = entwurf
       ? `<label class="zeile"><span><b>Kurs-Infos anzeigen</b></span><input type="checkbox" class="schalter klein-s" id="infoan" ${info.an ? 'checked' : ''}></label><textarea id="infotext" rows="5" placeholder="Grenzen, Briefing, Merkpunkte">${esc(info.text)}</textarea>`

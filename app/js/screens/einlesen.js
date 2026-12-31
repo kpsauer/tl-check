@@ -1,5 +1,5 @@
 // Einlesen: veröffentlichte Termine holen, Änderungen prüfen und übernehmen
-import { esc, nav, PFAD_EINSTELLUNGEN } from '../ui/html.js';
+import { esc, nav, PFAD_EINSTELLUNGEN, zahl } from '../ui/html.js';
 import { icon } from '../icons.js';
 import { kurz } from '../datum.js';
 import { frage, melde } from '../ui/popup.js';
@@ -80,8 +80,8 @@ export function zeige(host, ctx) {
     }).join('');
     const unklar = eigene.filter(a => a.art === 'unklar').map(a => karte(`${esc(name(id))} Nr. ${a.web.nr} auf der Seite`,
       zeile(a.mehrere ? 'Nicht eindeutig: mehrere deiner Kurse haben diese Termine' : 'Nicht eindeutig: mehrere Kurse der Seite passen zu deinem', klein('Bitte selbst prüfen')))).join('');
-    const alle = schalter.length ? `<label class="alle-wahl">alle <input type="checkbox" class="schalter klein-s" data-alle="${esc(id)}" ${schalter.every(a => gewaehlt.has(a.key)) ? 'checked' : ''}></label>` : '';
-    return `<h2 class="gruppe"><span>${esc(name(id))}${neue.length ? ` · ${neue.length} neu` : ''}</span>${alle}</h2>`
+    const alle = schalter.length ? `<label class="alle-wahl"><span class="t">alle</span> <input type="checkbox" class="schalter klein-s" data-alle="${esc(id)}" ${schalter.every(a => gewaehlt.has(a.key)) ? 'checked' : ''}></label>` : '';
+    return `<h2 class="gruppe"><span class="t">${esc(name(id))}</span>${neue.length ? zahl(`${neue.length} neu`) : ''}${alle}</h2>`
       + (neue.length ? `<div class="karte">${neue.map(a => zeile(`Nr. ${a.web.nr}${badgeText(a.web.badges)}`, klein(termineText(t, a.web.termine)), a)).join('')}</div>` : '')
       + karten + unklar;
   }

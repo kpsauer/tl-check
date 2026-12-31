@@ -1,5 +1,5 @@
 // Ein Kurs: Als Nächstes, alle Teile, Kurs-Infos, CMAS, Abweichungen
-import { esc, nav } from '../ui/html.js';
+import { esc, nav, zahl, chevron } from '../ui/html.js';
 import { beiEsc } from '../ui/blatt.js';
 import { datumsBlatt } from '../ui/datumsrad.js';
 import { frage, melde } from '../ui/popup.js';
@@ -35,7 +35,7 @@ export function zeige(host, ctx, { id }) {
       <div id="teile"></div>
       <p class="klein" id="listenstand"></p>
       <h2>Kurs</h2>
-      <details class="karte" id="info"><summary>Kurs-Infos</summary><p class="klein" style="white-space:pre-line"></p></details>
+      <details class="karte" id="info"><summary>${chevron()}<span class="t">Kurs-Infos</span></summary><p class="klein" style="white-space:pre-line"></p></details>
       <button type="button" class="btn gefahr" id="loeschen">Kurs löschen</button>
     </div>`;
   const q = s => host.querySelector(s);
@@ -52,9 +52,9 @@ export function zeige(host, ctx, { id }) {
   });
 
   const status = (k, b) => { const [ok, alle] = stand(k, b); return alle && ok === alle ? 'voll' : ok ? 'teil' : 'offen'; };
-  const chip = (k, b) => `<span class="chip">${stand(k, b).join('/')}</span>`;
+  const chip = (k, b) => zahl(stand(k, b).join('/'), status(k, b));
   const alleBox = (k, b) => `<input type="checkbox" class="alle" data-alle="${esc(b.id)}" ${status(k, b) === 'voll' ? 'checked' : ''} aria-label="Alle abhaken" title="Alle abhaken">`;
-  const punkte = (k, b) => b.punkte.map(p => `<label class="punkt"><input type="checkbox" data-t="${esc(b.id)}" data-i="${esc(p.id)}" ${k.haken[b.id]?.[p.id] ? 'checked' : ''}><span>${esc(p.text)}</span></label>`).join('');
+  const punkte = (k, b) => b.punkte.map(p => `<label class="punkt"><input type="checkbox" data-t="${esc(b.id)}" data-i="${esc(p.id)}" ${k.haken[b.id]?.[p.id] ? 'checked' : ''}><span class="t">${esc(p.text)}</span></label>`).join('');
   const quelle = k => k.herkunft === 'manuell' ? 'geplant' : 'Webseite';
   const wann = (k, b) => {
     if (!b.datum) return '';
@@ -81,10 +81,10 @@ export function zeige(host, ctx, { id }) {
     const { teil, aeltere } = naechsterTeil(k, t, ctx.heute()), [ok, alle] = fortschritt(k, t);
     const balken = `<div class="balken ${komplett(ok, alle) ? 'komplett' : ''}"><i style="width:${alle ? 100 * ok / alle : 0}%"></i></div><div class="klein" style="margin-top:4px">Kurs: ${ok} von ${alle}</div>`;
     q('#naechst').innerHTML = teil
-      ? `<div class="karte block ${status(k, teil)}"><span class="pill">Als Nächstes</span>${balken}<div class="teilkopf"><h3 class="titel">${esc(teil.titel)}</h3>${chip(k, teil)}${alleBox(k, teil)}</div><div>${wann(k, teil)}</div>${punkte(k, teil)}${aeltere.map(b => { const [o, a] = stand(k, b); return `<button type="button" class="frueher" data-zeige="${esc(b.id)}">Noch offen von früher: ${esc(b.titel)} (${a - o})</button>`; }).join('')}</div>`
+      ? `<div class="karte block ${status(k, teil)}"><span class="pill">Als Nächstes</span>${balken}<div class="teilkopf"><h3 class="titel t">${esc(teil.titel)}</h3>${chip(k, teil)}${alleBox(k, teil)}</div><div>${wann(k, teil)}</div>${punkte(k, teil)}${aeltere.map(b => { const [o, a] = stand(k, b); return `<button type="button" class="frueher" data-zeige="${esc(b.id)}"><span class="t">Noch offen von früher: ${esc(b.titel)}</span>${zahl(a - o)}</button>`; }).join('')}</div>`
       : alle ? `<div class="karte block voll">${gruen}Kurs komplett abgehakt${balken}</div>`
       : leer({ icon: 'klemmbrett', titel: 'Noch keine Punkte', knopf: 'Punkte anlegen', text: k.eigen ? 'Die Liste dieses Kurses ist leer.' : `Für ${t.name} ist die Vorlage noch leer.` });
-    q('#teile').innerHTML = bloecke.map(b => `<details class="karte block ${status(k, b)}" data-id="${esc(b.id)}" ${offen.has(b.id) ? 'open' : ''}><summary><span class="titel">${status(k, b) === 'voll' ? gruen : ''}${esc(b.titel)}<br>${wann(k, b)}</span>${chip(k, b)}${alleBox(k, b)}</summary>${punkte(k, b)}</details>`).join('');
+    q('#teile').innerHTML = bloecke.map(b => `<details class="karte block ${status(k, b)}" data-id="${esc(b.id)}" ${offen.has(b.id) ? 'open' : ''}><summary>${chevron()}<span class="titel${b.datum ? '' : ' t'}">${status(k, b) === 'voll' ? gruen : ''}${esc(b.titel)}<br>${wann(k, b)}</span>${chip(k, b)}${alleBox(k, b)}</summary>${punkte(k, b)}</details>`).join('');
     host.querySelectorAll('.alle').forEach(c => c.indeterminate = status(k, bloecke.find(b => b.id === c.dataset.alle)) === 'teil');
     host.querySelectorAll('#teile details').forEach(el => el.ontoggle = () => el.open ? offen.add(el.dataset.id) : offen.delete(el.dataset.id));
     q('#listenstand').textContent = k.eigen ? 'Eigene Liste dieses Kurses.' : 'Folgt noch der Vorlage (kein Haken, keine eigene Änderung).';

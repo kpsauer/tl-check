@@ -13,3 +13,9 @@ const pfad = stufen => stufen.map(s => `<a class="klein" href="${s.href}">${icon
 export const nav = ({ zurueck, zahnrad } = {}) => `<div class="nav">
   ${zurueck ? `<div class="pfad">${pfad([zurueck].flat())}</div>` : '<span></span>'}
   <div class="nav-rechts">${zahnrad ? `<a class="rund" href="#/einstellungen" aria-label="Einstellungen">${icon('zahnrad', 22)}</a>` : ''}<button type="button" id="theme" aria-label="Darstellung wechseln">${icon(document.documentElement.dataset.theme === 'dunkel' ? 'sonne' : 'mond', 22)}</button></div></div>`;
+
+// Ein Chip für alle Anzahlen und den Fortschritt. Stand: laufend, geplant, fertig, grau oder voll, teil, offen
+export const zahl = (text, stand = 'grau') => `<span class="zahl ${['voll', 'teil', 'offen'].includes(stand) ? stand : `s-${stand}`}"><b>${esc(text)}</b></span>`;
+
+// Vor jeder aufklappbaren Zeile, derselbe Pfeil wie in der Navigation
+export const chevron = () => `<span class="chev">${icon('rechts', 18)}</span>`;

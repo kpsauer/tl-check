@@ -1,5 +1,5 @@
 // Grundlisten: neue Fassung aus dem Repo übernehmen, eigene Änderungen verwerfen oder exportieren
-import { esc } from './html.js';
+import { esc, zahl, chevron } from './html.js';
 import { frage, melde } from './popup.js';
 import { pruefeAbgleich, lokaleAenderungen, verwerf, verwerfFolge, abgleichFolge, exportiereAenderungen } from '../abgleich.js';
 import { kopieVorher } from '../screens/einstellungen.js';
@@ -22,7 +22,7 @@ export function abgleichKarte(host, ctx) {
     const seite = (k, wert, name, text) => `<label class="fassung"><input type="radio" name="${esc(k.key)}" value="${wert}" ${wahl[k.key] === wert ? 'checked' : ''}><span><b>${name}</b><br>${esc(text ?? 'Gelöscht')}</span></label>`;
     host.innerHTML = `<div class="karte warnkarte"><b>Neue Vorlagen aus dem Repo</b>
       ${alle.map(k => `<fieldset class="konflikt"><legend>${esc(k.wo)}</legend>${seite(k, 'meine', 'Meine Fassung', k.meine)}${seite(k, 'repo', 'Aus dem Repo', k.repo)}</fieldset>`).join('')}
-      ${aendert.length ? `<details><summary class="klein">Das ändert sich (${aendert.length})</summary>${aendert.map(a => `<div class="zeile">${zeile(a)}</div>`).join('')}</details>` : ''}
+      ${aendert.length ? `<details class="aendert"><summary class="klein">${chevron()}<span class="t">Das ändert sich</span>${zahl(aendert.length)}</summary>${aendert.map(a => `<div class="zeile">${zeile(a)}</div>`).join('')}</details>` : ''}
       <button type="button" class="btn" data-a="uebernehmen" ${ergebnis.konflikte.length ? 'disabled' : ''}>Übernehmen</button></div>`;
   }
 
@@ -52,7 +52,7 @@ export function aenderungsKarte(host, ctx) {
   function zeichne() {
     const l = liste();
     host.hidden = !l.length;
-    host.innerHTML = l.length ? `<details class="karte" ${auf ? 'open' : ''}><summary><span>Meine Änderungen</span><span class="klein">${l.length}</span></summary>
+    host.innerHTML = l.length ? `<details class="karte" ${auf ? 'open' : ''}><summary>${chevron()}<span class="t">Meine Änderungen</span>${zahl(l.length)}</summary>
       ${l.map(a => `<div class="zeile">${zeile(a)}<button type="button" class="kopfknopf" data-key="${esc(a.key)}">Verwerfen</button></div>`).join('')}
       <button type="button" class="btn leise" data-a="export">Änderungen exportieren</button></details>` : '';
     if (l.length) host.firstElementChild.ontoggle = e => { auf = e.target.open; };

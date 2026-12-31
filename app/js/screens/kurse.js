@@ -1,5 +1,5 @@
 // Startseite: Kurse eines Jahres
-import { esc, nav } from '../ui/html.js';
+import { esc, nav, zahl, chevron } from '../ui/html.js';
 import { beiEsc } from '../ui/blatt.js';
 import { icon } from '../icons.js';
 import { kurz } from '../datum.js';
@@ -64,9 +64,9 @@ export function zeige(host, ctx) {
     const je = { laufend: [], geplant: [], fertig: [] };
     for (const k of sicht) je[gruppe(k, z.typen.find(t => t.id === k.typ), ctx.heute())].push(k);
     const karten = liste => liste.map(k => karte(z, k)).join('');
-    return (je.laufend.length ? `<h2>Laufend</h2>${karten(je.laufend)}` : '')
-      + (je.geplant.length ? `<h2>Geplant</h2>${karten(je.geplant)}` : '')
-      + (je.fertig.length ? `<details class="fertig" ${fertigAuf ? 'open' : ''}><summary>${icon('rechts', 16)} Abgeschlossen (${je.fertig.length})</summary>${karten(je.fertig)}</details>` : '');
+    return (je.laufend.length ? `<h2><span class="t">Laufend</span>${zahl(je.laufend.length, 'laufend')}</h2>${karten(je.laufend)}` : '')
+      + (je.geplant.length ? `<h2><span class="t">Geplant</span>${zahl(je.geplant.length, 'geplant')}</h2>${karten(je.geplant)}` : '')
+      + (je.fertig.length ? `<details class="fertig" ${fertigAuf ? 'open' : ''}><summary>${chevron()}<span class="t">Abgeschlossen</span>${zahl(je.fertig.length, 'fertig')}</summary>${karten(je.fertig)}</details>` : '');
   }
 
   function karte(z, k) {
