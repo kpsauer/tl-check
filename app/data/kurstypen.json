@@ -205,30 +205,6 @@
   }
  },
  {
-  "id": "try",
-  "kurz": "TRY",
-  "name": "Try Scuba Diving",
-  "gruppe": "Intro",
-  "bloecke": [
-   {
-    "id": "theorie",
-    "titel": "Theorie",
-    "datum": true,
-    "punkte": []
-   },
-   {
-    "id": "praxis",
-    "titel": "Praxis",
-    "datum": true,
-    "punkte": []
-   }
-  ],
-  "info": {
-   "an": false,
-   "text": ""
-  }
- },
- {
   "id": "ref",
   "kurz": "REF",
   "name": "Refresher",
@@ -291,30 +267,6 @@
   "info": {
    "an": true,
    "text": "Ab 10 Jahren, Brevet ab OWD oder vergleichbar.\nFreiwasser auf Wunsch je nach Jahreszeit: Abtauchen mit Kontrollstopp, Poolübungen in mind. 5 m, Aufstieg mit Sicherheitsstopp auf 5 m."
-  }
- },
- {
-  "id": "snk",
-  "kurz": "SNK",
-  "name": "Snorkeling",
-  "gruppe": "Intro",
-  "bloecke": [
-   {
-    "id": "theorie",
-    "titel": "Theorie",
-    "datum": true,
-    "punkte": []
-   },
-   {
-    "id": "praxis",
-    "titel": "Praxis",
-    "datum": true,
-    "punkte": []
-   }
-  ],
-  "info": {
-   "an": false,
-   "text": ""
   }
  },
  {
