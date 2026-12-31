@@ -14,10 +14,11 @@ export function abgleichKarte(host, ctx) {
   const offen = () => pruefeAbgleich(ctx.zustand, ctx.repo, wahl);
 
   function zeichne() {
-    const { stand, ergebnis } = offen();
+    // sichtbar ohne Wahl: wer überall "Meine Fassung" wählt, muss das noch übernehmen können
+    const { stand, ergebnis: { konflikte: alle } } = pruefeAbgleich(ctx.zustand, ctx.repo);
     host.hidden = stand !== 'offen';
     if (host.hidden) return;
-    const alle = pruefeAbgleich(ctx.zustand, ctx.repo).ergebnis.konflikte;
+    const { ergebnis } = offen();
     const aendert = lokaleAenderungen(ctx.zustand.typen, ergebnis.typen);
     const seite = (k, wert, name, text) => `<label class="fassung"><input type="radio" name="${esc(k.key)}" value="${wert}" ${wahl[k.key] === wert ? 'checked' : ''}><span><b>${name}</b><br>${esc(text ?? 'Gelöscht')}</span></label>`;
     host.innerHTML = `<div class="karte warnkarte"><b>Neue Vorlagen aus dem Repo</b>
