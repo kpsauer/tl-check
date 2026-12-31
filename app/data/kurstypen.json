@@ -4,7 +4,6 @@
   "kurz": "OWD",
   "name": "Open Water Diver",
   "gruppe": "Kurse",
-  "vorlaeufig": true,
   "bloecke": [
    {
     "id": "vor",
@@ -15,8 +14,8 @@
      {"id": "owd-vor-2", "text": "Tauchtauglichkeit liegt vor"},
      {"id": "owd-vor-3", "text": "Schwimmnachweis"},
      {"id": "owd-vor-6", "text": "Minderjährige: Einverständnis"},
-     {"id": "owd-vor-4", "text": "Record Card angelegt"},
-     {"id": "owd-vor-5", "text": "Datenschutz unterschrieben"}
+     {"id": "owd-vor-4", "text": "Record Card, Datenschutz"},
+     {"id": "owd-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
     ]
    },
    {
@@ -29,7 +28,8 @@
      {"id": "owd-theorie-3", "text": "Medizin, Psyche, Erste Hilfe, HLW"},
      {"id": "owd-theorie-4", "text": "Umgebung, Wetter, Umwelt, unbekannte Gewässer"},
      {"id": "owd-theorie-5", "text": "Probleme an Oberfläche und unter Wasser"},
-     {"id": "owd-theorie-6", "text": "Prüfung geschrieben"}
+     {"id": "owd-theorie-6", "text": "Prüfung geschrieben"},
+     {"id": "owd-theorie-7", "text": "Unterschrift TRC Theorie"}
     ]
    },
    {
@@ -45,7 +45,8 @@
      {"id": "owd-pool-6", "text": "Maske ausblasen, ab- und aufsetzen"},
      {"id": "owd-pool-5", "text": "Alternative Luftversorgung, Geber und Nehmer"},
      {"id": "owd-pool-7", "text": "Tarieren, Pivotieren"},
-     {"id": "owd-pool-8", "text": "Gerät und Blei unter Wasser ab- und anlegen"}
+     {"id": "owd-pool-8", "text": "Gerät und Blei unter Wasser ab- und anlegen"},
+     {"id": "owd-pool-11", "text": "Unterschrift TRC Pool"}
     ]
    },
    {
@@ -78,7 +79,8 @@
      {"id": "owd-fw34-4", "text": "Schieben und Ziehen"},
      {"id": "owd-fw34-5", "text": "Boje setzen zeigen"},
      {"id": "owd-fw34-3", "text": "Aufstieg aus max. 10 m, 1 Min. Stopp auf 5 m"},
-     {"id": "owd-fw34-8", "text": "Debriefing, Feedback, Logbuch"}
+     {"id": "owd-fw34-8", "text": "Debriefing, Feedback, Logbuch"},
+     {"id": "owd-fw34-12", "text": "Unterschrift TRC Freiwasser"}
     ]
    },
    {
@@ -98,7 +100,7 @@
     "datum": false,
     "punkte": [
      {"id": "owd-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
-     {"id": "owd-ende-2", "text": "Record Card unterschrieben und gestempelt"},
+     {"id": "owd-ende-2", "text": "Unterschrift TRC Brevet"},
      {"id": "owd-ende-3", "text": "Kartenantrag online abgeschickt"}
     ]
    }
@@ -113,18 +115,84 @@
   "kurz": "AOWD",
   "name": "Advanced Open Water Diver",
   "gruppe": "Kurse",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "aowd-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "aowd-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "aowd-vor-3", "text": "Alter ab 15, Junior ab 12 ohne Deep"},
+     {"id": "aowd-vor-4", "text": "Minderjährige: Einverständnis"},
+     {"id": "aowd-vor-5", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "aowd-vor-6", "text": "Attest oder Selbstauskunft"},
+     {"id": "aowd-vor-7", "text": "Record Card, Datenschutz"},
+     {"id": "aowd-vor-8", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "aowd-theorie-1", "text": "Navi: Natürliche Navigation"},
+     {"id": "aowd-theorie-2", "text": "Navi: Instrumente und Kompass, Fehlerquellen"},
+     {"id": "aowd-theorie-3", "text": "Navi: Orientierung verloren"},
+     {"id": "aowd-theorie-4", "text": "Navi: Unterschrift TRC Theorie"},
+     {"id": "aowd-theorie-5", "text": "Deep: Risiken, Probleme, Tiefenrausch, Notaufstieg"},
+     {"id": "aowd-theorie-6", "text": "Deep: Gas, Zeit und Deko nach Tabelle planen"},
+     {"id": "aowd-theorie-7", "text": "Deep: Deep Stop, Sicherheitsstopp, Dekostopp"},
+     {"id": "aowd-theorie-8", "text": "Deep: Gesetze, Technik, Organisation, Absicherung"},
+     {"id": "aowd-theorie-9", "text": "Deep: Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
-    "titel": "Praxis",
+    "titel": "Navigation",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "aowd-praxis-1", "text": "Mind. 2 Tauchgänge, TG 1 ohne technische Hilfen"},
+     {"id": "aowd-praxis-2", "text": "Natürlich navigieren, Einstieg wiederfinden"},
+     {"id": "aowd-praxis-3", "text": "Umkehrkurs"},
+     {"id": "aowd-praxis-4", "text": "Viereckskurs"},
+     {"id": "aowd-praxis-5", "text": "Dreieckskurs, evtl. mit Boje"},
+     {"id": "aowd-praxis-6", "text": "Unterschrift TRC Navigation"}
+    ]
+   },
+   {
+    "id": "deep",
+    "titel": "Deep",
+    "datum": true,
+    "punkte": [
+     {"id": "aowd-deep-1", "text": "Mind. 2 Tauchgänge, 18 bis max. 40 m"},
+     {"id": "aowd-deep-2", "text": "Briefing zu den Risiken"},
+     {"id": "aowd-deep-3", "text": "Mit Computer an die Nullzeit herantasten"},
+     {"id": "aowd-deep-4", "text": "Geplanter Aufstieg mit Deep Stop und Sicherheitsstopp"},
+     {"id": "aowd-deep-5", "text": "Debriefing"},
+     {"id": "aowd-deep-6", "text": "Unterschrift TRC Deep"}
+    ]
+   },
+   {
+    "id": "sk3",
+    "titel": "Drittes SK",
+    "datum": true,
+    "punkte": [
+     {"id": "aowd-sk3-1", "text": "Drittes SK, noch offen"},
+     {"id": "aowd-sk3-2", "text": "Quereinsteiger: Ersatznachweis nur ab 100 geloggten Tauchgängen"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "aowd-ende-1", "text": "Mind. 10 geloggte Tauchgänge"},
+     {"id": "aowd-ende-2", "text": "Weg zum Master Diver erklärt"},
+     {"id": "aowd-ende-3", "text": "Unterschrift TRC Brevet"},
+     {"id": "aowd-ende-4", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
@@ -187,21 +255,72 @@
   "gruppe": "Intro",
   "bloecke": [
    {
+    "id": "vor",
+    "titel": "Vor dem Tauchen",
+    "datum": false,
+    "punkte": [
+     {"id": "dsd-vor-1", "text": "Ablauf, Kosten, Bedingungen, Versicherung"},
+     {"id": "dsd-vor-2", "text": "Kein Tauchschein, Vertragspartner Tauchschule"},
+     {"id": "dsd-vor-3", "text": "Alter ab 10, Einverständnis Eltern"},
+     {"id": "dsd-vor-4", "text": "Schwimmen 15 Minuten"},
+     {"id": "dsd-vor-5", "text": "Attest oder Selbstauskunft"},
+     {"id": "dsd-vor-6", "text": "Record Card, Datenschutz"},
+     {"id": "dsd-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
+   {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dsd-theorie-1", "text": "Druckausgleich, Atmung"},
+     {"id": "dsd-theorie-2", "text": "Ausrüstung"},
+     {"id": "dsd-theorie-3", "text": "Ablauf, Ein- und Ausstieg, Ab- und Auftauchen"},
+     {"id": "dsd-theorie-4", "text": "Zeichen, Verhalten, Probleme"},
+     {"id": "dsd-theorie-5", "text": "Weg zum Tauchschein"},
+     {"id": "dsd-theorie-6", "text": "Unterschrift TRC Theorie"}
+    ]
+   },
+   {
+    "id": "pool",
+    "titel": "Pool",
+    "datum": true,
+    "punkte": [
+     {"id": "dsd-pool-1", "text": "Stehtiefes Wasser, Schnuppern ohne Übungen"},
+     {"id": "dsd-pool-2", "text": "Atmung, Verschlucken, Druckausgleich"},
+     {"id": "dsd-pool-3", "text": "Maske ausblasen"},
+     {"id": "dsd-pool-4", "text": "Atemregler wiederfinden und ausblasen"},
+     {"id": "dsd-pool-5", "text": "Nachbesprechung, fit fürs Freiwasser?"}
+    ]
    },
    {
     "id": "praxis",
-    "titel": "Praxis",
+    "titel": "Freiwasser",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dsd-praxis-1", "text": "Briefing, Vorbereitung"},
+     {"id": "dsd-praxis-2", "text": "Einstieg"},
+     {"id": "dsd-praxis-3", "text": "Unterwassertour ohne Übungen, max. 12 m"},
+     {"id": "dsd-praxis-4", "text": "Ausstieg"},
+     {"id": "dsd-praxis-5", "text": "Nachbesprechung, Fragen"},
+     {"id": "dsd-praxis-6", "text": "Unterschrift TRC Freiwasser"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "dsd-ende-1", "text": "Brevet: Try Scuba oder Discover"},
+     {"id": "dsd-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "dsd-ende-3", "text": "Freigabecode e-Academy"},
+     {"id": "dsd-ende-4", "text": "Weitere Kurse empfohlen"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 10 Jahren. Discover erst nach Try Scuba. Freiwasser max. 12 m."
   }
  },
  {
@@ -209,7 +328,6 @@
   "kurz": "REF",
   "name": "Refresher",
   "gruppe": "Intro",
-  "vorlaeufig": true,
   "bloecke": [
    {
     "id": "vor",
@@ -217,11 +335,11 @@
     "datum": false,
     "punkte": [
      {"id": "ref-vor-1", "text": "Kursablauf erklärt"},
-     {"id": "ref-vor-2", "text": "(Junior) OWD oder gleichwertig liegt vor"},
+     {"id": "ref-vor-2", "text": "Brevet OWD oder vergleichbar"},
      {"id": "ref-vor-3", "text": "Tauchtauglichkeit liegt vor"},
      {"id": "ref-vor-4", "text": "Minderjährige: Einverständnis"},
-     {"id": "ref-vor-5", "text": "Record Card angelegt"},
-     {"id": "ref-vor-6", "text": "Datenschutz unterschrieben"}
+     {"id": "ref-vor-5", "text": "Record Card, Datenschutz"},
+     {"id": "ref-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
     ]
    },
    {
@@ -234,7 +352,8 @@
      {"id": "ref-theorie-3", "text": "Tauchmedizin: Druckausgleich, Barotrauma, DCS, AGE, Dehydratation"},
      {"id": "ref-theorie-4", "text": "Planung, Computer, Umweltschutz"},
      {"id": "ref-theorie-5", "text": "Handzeichen und Problemmanagement"},
-     {"id": "ref-theorie-6", "text": "Kurztest"}
+     {"id": "ref-theorie-6", "text": "Kurztest"},
+     {"id": "ref-theorie-7", "text": "Unterschrift TRC Theorie"}
     ]
    },
    {
@@ -250,7 +369,8 @@
      {"id": "ref-pool-6", "text": "Tarieren, Pivotieren"},
      {"id": "ref-pool-7", "text": "Auftauchen und Ausstieg"},
      {"id": "ref-pool-8", "text": "Ausrüstung versorgen"},
-     {"id": "ref-pool-9", "text": "Debriefing und Feedback"}
+     {"id": "ref-pool-9", "text": "Debriefing und Feedback"},
+     {"id": "ref-pool-10", "text": "Unterschrift TRC Pool"}
     ]
    },
    {
@@ -259,7 +379,7 @@
     "datum": false,
     "punkte": [
      {"id": "ref-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
-     {"id": "ref-ende-2", "text": "Record Card unterschrieben und gestempelt"},
+     {"id": "ref-ende-2", "text": "Unterschrift TRC Brevet"},
      {"id": "ref-ende-3", "text": "Kartenantrag online abgeschickt"}
     ]
    }
@@ -274,23 +394,61 @@
   "kurz": "NAV",
   "name": "Navigation",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "nav-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "nav-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "nav-vor-3", "text": "Alter ab 12, Eltern besprechen und gegenzeichnen"},
+     {"id": "nav-vor-4", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "nav-vor-5", "text": "Attest oder Selbstauskunft"},
+     {"id": "nav-vor-6", "text": "Record Card, Datenschutz"},
+     {"id": "nav-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "nav-theorie-1", "text": "Natürliche Navigation"},
+     {"id": "nav-theorie-2", "text": "Instrumente: Kompass, Tiefenmesser, Uhr, Computer"},
+     {"id": "nav-theorie-3", "text": "Kompass: Prinzip, Handhabung, Fehlerquellen"},
+     {"id": "nav-theorie-4", "text": "Orientierung verloren: Verhalten, Maßnahmen"},
+     {"id": "nav-theorie-5", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "nav-praxis-1", "text": "Mind. 2 Tauchgänge, TG 1 ohne technische Hilfen"},
+     {"id": "nav-praxis-2", "text": "Natürlich navigieren, Einstieg wiederfinden"},
+     {"id": "nav-praxis-3", "text": "Umkehrkurs"},
+     {"id": "nav-praxis-4", "text": "Viereckskurs"},
+     {"id": "nav-praxis-5", "text": "Dreieckskurs, evtl. mit Boje"},
+     {"id": "nav-praxis-6", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "nav-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "nav-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "nav-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 12 Jahren, Brevet ab OWD. Mind. 2 TG."
   }
  },
  {
@@ -322,23 +480,63 @@
   "kurz": "DEEP",
   "name": "Deep Diving",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "deep-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "deep-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "deep-vor-3", "text": "Alter ab 15, Eltern besprechen und gegenzeichnen"},
+     {"id": "deep-vor-4", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "deep-vor-5", "text": "Attest oder Selbstauskunft"},
+     {"id": "deep-vor-6", "text": "Record Card, Datenschutz"},
+     {"id": "deep-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "deep-theorie-1", "text": "Risiken"},
+     {"id": "deep-theorie-2", "text": "Gas, Zeit und Deko nach Tabelle planen"},
+     {"id": "deep-theorie-3", "text": "Deep Stop, Sicherheitsstopp, Dekostopp"},
+     {"id": "deep-theorie-4", "text": "Gesetze, Technik, Ausrüstung"},
+     {"id": "deep-theorie-5", "text": "Probleme: Tiefenrausch, (Not-)Aufstieg"},
+     {"id": "deep-theorie-6", "text": "Organisation, Absicherung"},
+     {"id": "deep-theorie-7", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "deep-praxis-1", "text": "Mind. 2 Tauchgänge, 18 bis max. 40 m"},
+     {"id": "deep-praxis-2", "text": "Briefing zu den Risiken"},
+     {"id": "deep-praxis-3", "text": "Mit Computer an die Nullzeit herantasten"},
+     {"id": "deep-praxis-4", "text": "Geplanter Aufstieg mit Deep Stop und Sicherheitsstopp"},
+     {"id": "deep-praxis-5", "text": "Debriefing"},
+     {"id": "deep-praxis-6", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "deep-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "deep-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "deep-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 15 Jahren, Brevet ab OWD. Max. 40 m, mind. 2 TG."
   }
  },
  {
@@ -406,7 +604,8 @@
      {"id": "nx-vor-3", "text": "Tauchtauglichkeit liegt vor"},
      {"id": "nx-vor-4", "text": "Minderjährige: Einverständnis"},
      {"id": "nx-vor-5", "text": "Record Card angelegt"},
-     {"id": "nx-vor-6", "text": "Datenschutz unterschrieben"}
+     {"id": "nx-vor-6", "text": "Datenschutz unterschrieben"},
+     {"id": "nx-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
     ]
    },
    {
@@ -422,7 +621,8 @@
      {"id": "nx-theorie-6", "text": "Gesetzliche Grundlagen"},
      {"id": "nx-theorie-7", "text": "Gasanalyse, Kennzeichnung, Kontrollblätter"},
      {"id": "nx-theorie-8", "text": "Notfallmanagement"},
-     {"id": "nx-theorie-9", "text": "Prüfung geschrieben"}
+     {"id": "nx-theorie-9", "text": "Prüfung geschrieben"},
+     {"id": "nx-theorie-10", "text": "Unterschrift TRC Theorie"}
     ]
    },
    {
@@ -433,7 +633,8 @@
      {"id": "nx-praxis-1", "text": "Nitroxgemisch analysieren"},
      {"id": "nx-praxis-2", "text": "Flasche kennzeichnen"},
      {"id": "nx-praxis-3", "text": "MOD bestimmen und Tauchgang planen"},
-     {"id": "nx-praxis-4", "text": "Tauchgangliste erstellen"}
+     {"id": "nx-praxis-4", "text": "Tauchgangliste erstellen"},
+     {"id": "nx-praxis-5", "text": "Unterschrift TRC Praxis"}
     ]
    },
    {
@@ -442,7 +643,7 @@
     "datum": false,
     "punkte": [
      {"id": "nx-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
-     {"id": "nx-ende-2", "text": "Record Card unterschrieben und gestempelt"},
+     {"id": "nx-ende-2", "text": "Unterschrift TRC Brevet"},
      {"id": "nx-ende-3", "text": "Kartenantrag online abgeschickt"}
     ]
    }
@@ -457,23 +658,61 @@
   "kurz": "DRY",
   "name": "Dry Suit Diving",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "dry-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "dry-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "dry-vor-3", "text": "Alter ab 12, Eltern besprechen und gegenzeichnen"},
+     {"id": "dry-vor-4", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "dry-vor-5", "text": "Attest oder Selbstauskunft"},
+     {"id": "dry-vor-6", "text": "Record Card, Datenschutz"},
+     {"id": "dry-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dry-theorie-1", "text": "Entwicklung, Isolation, Wärmehaushalt"},
+     {"id": "dry-theorie-2", "text": "Anzugtypen, Bauteile, Funktion"},
+     {"id": "dry-theorie-3", "text": "Bedienung, Handhabung, Übungen"},
+     {"id": "dry-theorie-4", "text": "Wartung, Pflege"},
+     {"id": "dry-theorie-5", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dry-praxis-1", "text": "Mind. 2 Tauchgänge, max. 25 m, ruhiges Wasser, Sicht ab 3 bis 5 m"},
+     {"id": "dry-praxis-2", "text": "Tarieren an Oberfläche und im Flachwasser"},
+     {"id": "dry-praxis-3", "text": "Abstieg mit wenig Luft, Stopp mit Inflator"},
+     {"id": "dry-praxis-4", "text": "Aufstieg mit Ventil und Deko-Pause, auch mit Flossenschlag ohne Luft"},
+     {"id": "dry-praxis-5", "text": "Lage \"über Kopf\" beim Aufstieg korrigieren"},
+     {"id": "dry-praxis-6", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "dry-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "dry-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "dry-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 12 Jahren, Brevet ab OWD. Max. 25 m."
   }
  },
  {
@@ -793,23 +1032,68 @@
   "kurz": "ICE",
   "name": "Ice Diving",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "ice-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "ice-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "ice-vor-3", "text": "Alter ab 18"},
+     {"id": "ice-vor-4", "text": "Brevet AOWD oder vergleichbar"},
+     {"id": "ice-vor-5", "text": "Viel Erfahrung, sicher in Navigation"},
+     {"id": "ice-vor-6", "text": "Attest oder Selbstauskunft"},
+     {"id": "ice-vor-7", "text": "Kaltwasserausrüstung EN 250, Zusatzausrüstung"},
+     {"id": "ice-vor-8", "text": "Record Card, Datenschutz"},
+     {"id": "ice-vor-9", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "ice-theorie-1", "text": "Vorbereitung, Logistik, Organisation"},
+     {"id": "ice-theorie-2", "text": "Ausrüstung über und unter Wasser"},
+     {"id": "ice-theorie-3", "text": "Absicherung, Personal auf dem Eis"},
+     {"id": "ice-theorie-4", "text": "Physik, Medizin, Technik"},
+     {"id": "ice-theorie-5", "text": "Knoten, Leinensignale"},
+     {"id": "ice-theorie-6", "text": "Sicherheit, Notfallplan, Rettungskette"},
+     {"id": "ice-theorie-7", "text": "Eisunfall: Fremd- und Selbstrettung"},
+     {"id": "ice-theorie-8", "text": "Umweltschutz"},
+     {"id": "ice-theorie-9", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "ice-praxis-1", "text": "Logistik, Ausrüstung, Personal auf dem Eis"},
+     {"id": "ice-praxis-2", "text": "Knoten, Leinensignale"},
+     {"id": "ice-praxis-3", "text": "Notfallplan, Rettungskette vor Ort"},
+     {"id": "ice-praxis-4", "text": "TG 1 (zu zweit): Leinenführung, Signale, Navigation"},
+     {"id": "ice-praxis-5", "text": "TG 2 (zu zweit): Vereisung, Ventil schließen, Reglerwechsel"},
+     {"id": "ice-praxis-6", "text": "TG 3 (zu dritt): Tauchgang unter Eis vorbereiten, durchführen"},
+     {"id": "ice-praxis-7", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "ice-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "ice-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "ice-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 18 Jahren, Brevet ab AOWD. Mind. 3 TG, je mit eingewiesener Sicherungsperson."
   }
  },
  {
