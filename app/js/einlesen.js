@@ -1,15 +1,18 @@
 // Abgleich der eingelesenen Termine mit meinen Kursen. Ohne DOM.
 // Verglichen wird gegen den zuletzt gelesenen Seitenwert (web, webNr, webBadges), nie gegen meinen Termin.
-import { neuerKurs, bloeckeVon, eigeneBadges } from './kurs.js';
+import { neuerKurs, bloeckeVon, eigeneBadges, naechsteNr } from './kurs.js';
 import { lies, fmt, tageZwischen } from './datum.js';
 import { statusVon, schluessel } from './zustand.js';
 
 const datum = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && fmt(lies(d)) === d;
+// Seiten ohne feste Nummer: die App vergibt sie erst beim Anlegen
+export const nrText = w => w.nr === undefined ? '' : ` Nr. ${w.nr}`;
+
 const objekt = x => !!x && typeof x === 'object' && !Array.isArray(x);
 
 // Was aus der Datei kommt, landet im Gerätestand und muss dort die Sicherung überstehen
 export const pruefeTermine = x => objekt(x) && objekt(x.quellen) && Object.values(x.quellen).every(q => objekt(q)
-  && Array.isArray(q.kurse) && q.kurse.every(k => objekt(k) && Number.isFinite(k.nr) && typeof k.artikel === 'string' && k.artikel
+  && Array.isArray(q.kurse) && q.kurse.every(k => objekt(k) && (k.nr === undefined || Number.isFinite(k.nr)) && typeof k.artikel === 'string' && k.artikel
     && objekt(k.termine) && Object.values(k.termine).length > 0 && Object.values(k.termine).every(datum)
     && (k.badges === undefined || (Array.isArray(k.badges) && k.badges.every(b => typeof b === 'string')))));
 
@@ -69,7 +72,7 @@ function vergleicheKurs(kurs, typ, w) {
       alt: kurs.web[blockId] || d, neu, ...(selbst && { vonHandAuf: d }), vorausgewaehlt: !selbst });
   }
   const nr = kurs.webNr ?? kurs.nr;
-  if (w.nr !== nr) liste.push({ ...basis, key: `${kurs.id}|nummer`, art: 'nummer', alt: nr, neu: w.nr, vorausgewaehlt: true });
+  if (w.nr !== undefined && w.nr !== nr) liste.push({ ...basis, key: `${kurs.id}|nummer`, art: 'nummer', alt: nr, neu: w.nr, vorausgewaehlt: true });
   if (!gleich(kurs.webBadges ?? [], w.badges ?? []))
     liste.push({ ...basis, key: `${kurs.id}|badges`, art: 'badges', alt: kurs.webBadges ?? [], neu: w.badges ?? [] });
   if (kurs.fehltAufSeite) liste.push({ ...basis, key: `${kurs.id}|wieder`, art: 'wieder' });
@@ -115,9 +118,9 @@ export function wendeAn(zustand, aenderungen, gewaehlt) {
     const an = gewaehlt.has(a.key), k = neu.kurse.find(x => x.id === a.kursId);
     if (a.art === 'neu') {
       if (!an) continue;
-      const w = a.web;
-      neu.kurse.push({ ...neuerKurs({ id: a.typ }, { nr: w.nr, herkunft: 'web', d: w.termine, artikel: w.artikel }),
-        webNr: w.nr, webBadges: [...(w.badges ?? [])] });
+      const w = a.web, nr = w.nr ?? naechsteNr(neu.kurse, a.typ, 'web');
+      neu.kurse.push({ ...neuerKurs({ id: a.typ }, { nr, herkunft: 'web', d: w.termine, artikel: w.artikel }),
+        ...(w.nr !== undefined && { webNr: w.nr }), webBadges: [...(w.badges ?? [])] });
     } else if (!k) continue;
     else if (a.art === 'termin') {
       k.web[a.blockId] = a.neu;
@@ -130,7 +133,9 @@ export function wendeAn(zustand, aenderungen, gewaehlt) {
       const w = a.web;
       // der abgeleitete Ferienkurs gilt nur für manuelle Kurse, also jetzt festschreiben
       k.badges = eigeneBadges(k);
-      Object.assign(k, { artikel: w.artikel, herkunft: 'web', nr: w.nr, webNr: w.nr, webBadges: [...(w.badges ?? [])],
+      const nr = w.nr ?? naechsteNr(neu.kurse, k.typ, 'web');
+      if (w.nr === undefined) delete k.webNr; else k.webNr = w.nr;
+      Object.assign(k, { artikel: w.artikel, herkunft: 'web', nr, webBadges: [...(w.badges ?? [])],
         web: { ...w.termine }, d: { ...k.d }, vonHand: {} });
       // ein Block, den die Liste nicht zeigt, bekommt den Termin der Seite
       for (const [id, d] of Object.entries(w.termine)) {

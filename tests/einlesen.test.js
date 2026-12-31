@@ -227,3 +227,20 @@ test('Blöcke ohne Datum werden nicht gemeldet', () => {
 });
 test('unmögliches Datum ist nicht brauchbar', () =>
   assert.equal(pruefeTermine(t(web({ termine: { pool: '2027-99-99' } }))), false));
+
+const ohne = (artikel, termine = D) => ({ artikel, termine: { ...termine } });
+const D2 = { theorie: '2027-03-14', pool: '2027-03-17', fw12: '2027-03-20', fw34: '2027-03-21' };
+
+test('ohne Seitennummer: Datei ist brauchbar', () => assert.equal(pruefeTermine(t(ohne('1'))), true));
+test('ohne Seitennummer: neue Kurse bekommen die nächsten freien Nummern und bleiben stabil', () => {
+  const stand = z(eingelesen({ nr: 4, artikel: '900', web: { pool: '2026-01-01' } }));
+  const neu = alles(stand, t(ohne('1'), ohne('2', D2)));
+  assert.deepEqual(neu.kurse.slice(1).map(k => [k.artikel, k.nr, k.webNr]), [['1', 5, undefined], ['2', 6, undefined]]);
+  assert.equal(importiere(exportiere(neu, new Date())).ok, true);
+  assert.deepEqual(vergleiche(neu, t(ohne('1'), ohne('2', D2)), HEUTE).filter(a => a.art === 'nummer'), []);
+});
+test('ohne Seitennummer: verknüpfter manueller Kurs bekommt eine freie Web-Nummer', () => {
+  const stand = z(eingelesen({ nr: 3, artikel: '900', web: { pool: '2026-01-01' } }), manuell());
+  const k = alles(stand, t(ohne('1'))).kurse[1];
+  assert.deepEqual([k.herkunft, k.artikel, k.nr, 'webNr' in k], ['web', '1', 4, false]);
+});

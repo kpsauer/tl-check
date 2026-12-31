@@ -4,7 +4,7 @@ import { icon } from '../icons.js';
 import { kurz, laufStunde } from '../datum.js';
 import { frage, melde } from '../ui/popup.js';
 import { kursName } from '../kurs.js';
-import { vergleiche, wendeAn, merkeStand, pruefeTermine, nichtGeprueft } from '../einlesen.js';
+import { vergleiche, wendeAn, merkeStand, pruefeTermine, nichtGeprueft, nrText } from '../einlesen.js';
 import { kopieVorher } from './einstellungen.js';
 
 // Workflow im öffentlichen Repo, dort "Run workflow" (GitHub-Login nötig)
@@ -60,8 +60,8 @@ export function zeige(host, ctx) {
     if (a.art === 'termin') return zeile(`${esc(blockName(kurs, t, a.blockId))}: ${a.alt ? kurz(a.alt) : 'offen'} → ${kurz(a.neu)}`,
       a.vonHandAuf ? `<span class="hinw">Von dir auf ${kurz(a.vonHandAuf)} gesetzt, bleibt ohne Haken so</span>` : '', a);
     if (a.art === 'nummer') return zeile(`Heißt auf der Seite jetzt Nr. ${a.neu}`, kurs.zusatz ? klein('Dein Zusatz bleibt') : '', a);
-    if (a.art === 'verknuepfen') return zeile(`Passt zum Web-Kurs Nr. ${a.web.nr}`,
-      klein(`Verknüpfen: wird zu ${name(a.typ)} Nr. ${a.web.nr}, Haken bleiben`), a);
+    if (a.art === 'verknuepfen') return zeile(`Passt zum Web-Kurs${nrText(a.web)}`,
+      klein(a.web.nr === undefined ? 'Verknüpfen: Haken bleiben' : `Verknüpfen: wird zu ${name(a.typ)} Nr. ${a.web.nr}, Haken bleiben`), a);
     if (a.art === 'badges') return [...a.neu.filter(b => !a.alt.includes(b)).map(b => zeile(`Badge "${esc(b)}" ist auf der Seite dazugekommen`)),
       ...a.alt.filter(b => !a.neu.includes(b)).map(b => zeile(`Badge "${esc(b)}" ist auf der Seite entfallen`))].join('');
     if (a.art === 'verschwunden') return zeile('Steht nicht mehr auf der Seite', klein('Wird markiert, nicht gelöscht'));
@@ -78,11 +78,11 @@ export function zeige(host, ctx) {
       const kurs = ctx.zustand.kurse.find(k => k.id === kursId);
       return kurs ? karte(esc(kursName(kurs, t)), l.map(a => kursZeilen(a, kurs, t)).join('')) : '';
     }).join('');
-    const unklar = eigene.filter(a => a.art === 'unklar').map(a => karte(`${esc(name(id))} Nr. ${a.web.nr} auf der Seite`,
+    const unklar = eigene.filter(a => a.art === 'unklar').map(a => karte(`${esc(name(id))}${nrText(a.web)} auf der Seite`,
       zeile(a.mehrere ? 'Nicht eindeutig: mehrere deiner Kurse haben diese Termine' : 'Nicht eindeutig: mehrere Kurse der Seite passen zu deinem', klein('Bitte selbst prüfen')))).join('');
     const alle = schalter.length ? `<label class="alle-wahl"><span class="t">alle</span> <input type="checkbox" class="schalter klein-s" data-alle="${esc(id)}" ${schalter.every(a => gewaehlt.has(a.key)) ? 'checked' : ''}></label>` : '';
     return `<h2 class="gruppe"><span class="t">${esc(name(id))}</span>${neue.length ? zahl(`${neue.length} neu`) : ''}${alle}</h2>`
-      + (neue.length ? `<div class="karte">${neue.map(a => zeile(`Nr. ${a.web.nr}${badgeText(a.web.badges)}`, klein(termineText(t, a.web.termine)), a)).join('')}</div>` : '')
+      + (neue.length ? `<div class="karte">${neue.map(a => zeile(`${nrText(a.web).trim() || 'Neuer Kurs'}${badgeText(a.web.badges)}`, klein(termineText(t, a.web.termine)), a)).join('')}</div>` : '')
       + karten + unklar;
   }
 

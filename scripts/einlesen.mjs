@@ -7,10 +7,10 @@ import { parseKurse } from './parser.mjs';
 // Eine Quelle zählt nur ganz. Bei jedem Fehler bleibt ihr alter Stand stehen.
 export async function lauf(quellen, alt, holen, jetzt) {
   const neu = { quellen: {} };
-  for (const { typ, url, zuordnung, badges } of quellen) {
+  for (const { typ, url, zuordnung, badges, ...optionen } of quellen) {
     const bisher = alt.quellen[typ] ?? { gelesen: null, fehler: null, kurse: [] };
     try {
-      const r = parseKurse(await holen(url), zuordnung, badges);
+      const r = parseKurse(await holen(url), zuordnung, badges, optionen);
       if (r.fehler.length) throw new Error(r.fehler.join('; '));
       neu.quellen[typ] = { gelesen: jetzt.toISOString(), fehler: null, kurse: r.kurse };
     } catch (e) {

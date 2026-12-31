@@ -46,3 +46,10 @@ test('Badges der Quelle kommen beim Parser an', async () => {
   const r = await lauf(quellen, { quellen: {} }, async () => html, JETZT);
   assert.deepEqual(r.quellen.owd.kurse[0].badges, ['Ferienkurs']);
 });
+
+test('Optionen der Quelle gehen an den Parser', async () => {
+  const quellen = [{ typ: 'dry', url: 'https://example.invalid/dry', ohneNummer: true, zuordnung: { See: ['theorie'] } }];
+  const r = await lauf(quellen, { quellen: {} }, async () => '<p>So. 10.01.2027 (See)</p><a data-product_id="1">x</a>', JETZT);
+  assert.equal(r.quellen.dry.fehler, null);
+  assert.equal(r.quellen.dry.kurse.length, 1);
+});

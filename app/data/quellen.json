@@ -9,5 +9,18 @@
     "typ": "nx",
     "url": "https://www.divesport.de/kurs/nitroxkurs/",
     "zuordnung": { "Theorie & Praxis": ["theorie", "praxis"] }
+  },
+  {
+    "typ": "dry",
+    "url": "https://www.divesport.de/kurs/trockentauchen/",
+    "ohneNummer": true,
+    "zuordnung": { "Theorie und See": ["theorie", "praxis"] }
+  },
+  {
+    "typ": "ice",
+    "url": "https://www.divesport.de/kurs/eistauchen/",
+    "ohneNummer": true,
+    "kopf": "^Termin \\d+:",
+    "folge": ["theorie", "praxis"]
   }
 ]

@@ -97,10 +97,36 @@ test('derselbe Artikel zweimal im selben Jahr ist ein Fehler', () => {
 test('quellen.json passt zu den Vorlagen', () => {
   const typen = daten('kurstypen.json').typen ?? daten('kurstypen.json');
   const quellen = daten('quellen.json');
-  assert.deepEqual(quellen.map(q => q.typ), ['owd', 'nx']);
+  assert.deepEqual(quellen.map(q => q.typ), ['owd', 'nx', 'dry', 'ice']);
   for (const q of quellen) {
     assert.match(q.url, /^https:\/\/www\.divesport\.de\/kurs\//);
     const bloecke = typen.find(t => t.id === q.typ).bloecke.filter(b => b.datum).map(b => b.id);
-    for (const id of Object.values(q.zuordnung).flat()) assert.ok(bloecke.includes(id), `${q.typ}: ${id}`);
+    for (const id of [...Object.values(q.zuordnung ?? {}).flat(), ...(q.folge ?? [])]) assert.ok(bloecke.includes(id), `${q.typ}: ${id}`);
   }
+});
+
+// Seiten ohne Kursnummer: jeder Buchen-Knopf schließt einen Termin ab
+const block = (zeilen, artikel) => `<p>${zeilen.join('</p><p>')}</p><p>${knopf(artikel, 'X')}</p>`;
+const DRY = { 'Theorie und See': ['theorie', 'praxis'] };
+const ICE = { ohneNummer: true, kopf: '^Termin \\d+:', folge: ['theorie', 'praxis'] };
+
+test('ohne Kursnummer: ein Termin je Buchen-Knopf, ohne nr', () => {
+  const html = block(['Einleitung', 'So. 10.01.2027 (Theorie und See, von 9 Uhr)'], '4680') + block(['Sa. 10.04.2027 (Theorie und See, von 9 Uhr)'], '4682');
+  assert.deepEqual(parseKurse(html, DRY, [], { ohneNummer: true }), { fehler: [], kurse: [
+    { artikel: '4680', sku: 'X', termine: { theorie: '2027-01-10', praxis: '2027-01-10' } },
+    { artikel: '4682', sku: 'X', termine: { theorie: '2027-04-10', praxis: '2027-04-10' } }] });
+});
+
+test('Überschrift und Monatsname: nur was ab der Überschrift steht zählt, Daten der Reihe nach', () => {
+  const html = '<p>Termin I: 22. Januar 2027 Theorie ab 17:30 Uhr</p><p>23. Januar 2027 Praxis</p>'
+    + block(['Termin 1:', '22. &amp; 23. Januar 2027'], '3961') + block(['Text dazwischen 01.01.2027', 'Termin 2:', '05. &amp; 06. Februar 2027'], '4979');
+  assert.deepEqual(parseKurse(html, {}, [], ICE).kurse.map(k => k.termine),
+    [{ theorie: '2027-01-22', praxis: '2027-01-23' }, { theorie: '2027-02-05', praxis: '2027-02-06' }]);
+});
+
+test('ohne Kursnummer: Knopf ohne Datum, falsche Anzahl und fehlender Knopf sind Fehler', () => {
+  assert.match(parseKurse(block(['nur Text'], '1'), DRY, [], { ohneNummer: true }).fehler[0], /kein Termin/);
+  assert.match(parseKurse(block(['Termin 1:', '22. Januar 2027'], '1'), {}, [], ICE).fehler[0], /1 Daten/);
+  assert.match(parseKurse(block(['Termin 1:', '22. & 23. Januar 2027'], '1') + '<p>Termin 2:</p>', {}, [], ICE).fehler[0], /kein Buchen-Knopf/);
+  assert.match(parseKurse('<p>leer</p>', DRY, [], { ohneNummer: true }).fehler[0], /Keine Kurse/);
 });
