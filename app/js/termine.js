@@ -23,3 +23,11 @@ export function verschiebeTheorie(kurs, neu, sommer) {
     .map(([blockId, d]) => ({ blockId, alt: d, neu: muster?.[blockId] ?? plus(d, tage) }))
     .filter(a => a.neu !== a.alt);
 }
+
+// Startwert für ein leeres Datumsrad: beim OWD das Muster, sonst der Tag nach dem letzten Abschnitt davor
+export function startDatum(typId, bloecke, d, sommer, blockId) {
+  const davor = bloecke.slice(0, bloecke.findIndex(b => b.id === blockId)).filter(b => b.datum && d[b.id]).at(-1);
+  const muster = typId === 'owd' && d.theorie ? vorschlag(d.theorie, sommer)?.termine[blockId] : null;
+  if (muster && (!davor || muster >= d[davor.id])) return muster;
+  return davor ? plus(d[davor.id], 1) : '';
+}

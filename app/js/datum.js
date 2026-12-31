@@ -18,3 +18,11 @@ export function tagWaechter(heute, beschaeftigt, zeige) {
     zeige();
   };
 }
+
+// Stunde in Ortszeit, zu der GitHub das nächste Mal liest (montags 05:00 UTC, siehe pages.yml)
+export function laufStunde(jetzt = new Date()) {
+  const d = new Date(jetzt);
+  d.setUTCHours(5, 0, 0, 0);
+  while (d.getUTCDay() !== 1 || d < jetzt) d.setUTCDate(d.getUTCDate() + 1);
+  return d.getHours();
+}

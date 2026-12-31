@@ -12,7 +12,7 @@ function fuelleRad(el, von, bis, sel, f) {
 }
 
 // ohneJahr: nur Tag und Monat (Sommerhalbjahr)
-export function datumsPicker(host, wert, onChange, { ohneJahr = false } = {}) {
+export function datumsPicker(host, wert, onChange, { ohneJahr = false, start } = {}) {
   let gilt = wert, y, m, d;
   const teile = s => [y, m, d] = (s || heute()).split('-').map(Number);
   host.innerHTML = `<div class="zeile"><span>${esc(host.dataset.label)}</span><button type="button" class="datum"></button></div>
@@ -31,7 +31,7 @@ export function datumsPicker(host, wert, onChange, { ohneJahr = false } = {}) {
   const zu = () => { const war = box.classList.contains('offen'); box.classList.remove('offen'); leiste.hidden = true; zeige(gilt); return war; };
   k.onclick = () => {
     if (box.classList.contains('offen')) return zu();
-    teile(gilt); box.classList.add('offen'); leiste.hidden = false; fuelle(); beiEsc(zu);
+    teile(gilt || start?.()); box.classList.add('offen'); leiste.hidden = false; fuelle(); beiEsc(zu);
   };
   box.onclick = e => {
     const v = Number(e.target.dataset.v);

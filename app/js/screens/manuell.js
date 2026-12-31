@@ -4,8 +4,8 @@ import { datumsPicker } from '../ui/datumsrad.js';
 import { typwahl } from '../ui/typwahl.js';
 import { frage, melde } from '../ui/popup.js';
 import { kurz } from '../datum.js';
-import { vorschlag, verschiebeTheorie } from '../termine.js';
-import { neuerKurs, naechsteNr, kursJahr, filterNach, istMittwoch } from '../kurs.js';
+import { vorschlag, verschiebeTheorie, startDatum } from '../termine.js';
+import { neuerKurs, naechsteNr, aendereTitel, kursJahr, filterNach, istMittwoch } from '../kurs.js';
 import { statusVon } from '../zustand.js';
 
 const ARTEN = { sommer: 'Sommer: Pool am Mittwoch.', winter: 'Winter: Pool am Freitag.', ferien: 'Ferienkurs: Theorie und Pool am selben Tag.' };
@@ -14,6 +14,10 @@ export function zeige(host, ctx) {
   host.innerHTML = `${nav({ zurueck: { href: '#/kurse', text: 'Kurse' } })}
     <div class="kopf"><h1>Neuer Kurs</h1></div>
     <div id="typ"></div>
+    <div class="karte">
+      <label class="titelfeld"><span>Nummer</span><input type="text" inputmode="numeric" maxlength="4" id="nr"></label>
+      <label class="titelfeld"><span>Zusatz</span><input type="text" maxlength="30" id="zusatz"></label>
+    </div>
     <div class="karte" id="termine"></div>
     <div class="karte hinweis" id="warn" hidden>Achtung: Ein Praxistermin liegt vor der Theorie.</div>
     <div class="karte" id="badgekarte"><span class="klein">Badges</span>
@@ -24,7 +28,7 @@ export function zeige(host, ctx) {
   const hat = (t, s) => statusVon(ctx.zustand, t.id) === s, { typen } = ctx.zustand;
   const start = typen.find(t => t.id === 'owd' && hat(t, 'abnahme'))
     ?? typen.find(t => hat(t, 'abnahme')) ?? typen.find(t => hat(t, 'assistenz')) ?? typen[0];
-  let typ, d, hand;
+  let typ, d, hand, vorbelegt;
   // die Vorauswahl folgt dem Theoriedatum, bis die Pille angetippt wurde
   let ferien = null, cmas = false;
   const istFerien = () => ferien ?? istMittwoch(d.theorie);
@@ -40,6 +44,7 @@ export function zeige(host, ctx) {
   function neu(id) {
     typ = ctx.zustand.typen.find(t => t.id === id);
     d = {}; hand = false; // hand: andere Termine selbst angepasst
+    q('#nr').value = vorbelegt = String(naechsteNr(ctx.zustand.kurse, typ.id, 'manuell'));
     q('#warn').hidden = true;
     q('#badgekarte').hidden = typ.id !== 'owd';
     ferien = null; cmas = false;
@@ -62,7 +67,7 @@ export function zeige(host, ctx) {
         else if (b.id !== 'theorie') hand = true;
         zeigeBadges();
         q('#warn').hidden = !(d.theorie && Object.values(d).some(x => x && x < d.theorie));
-      });
+      }, { start: () => startDatum(typ.id, bloecke, d, ctx.zustand.einstellungen, b.id) });
     });
   }
 
@@ -88,7 +93,13 @@ export function zeige(host, ctx) {
     }
     if (q('.raeder.offen')) return melde('Datum noch offen', 'Bitte das Datum erst mit OK bestätigen oder abbrechen.');
     if (typ.bloecke.some(b => b.datum && !b.option) && !Object.values(d).some(Boolean)) return melde('Datum fehlt', 'Bitte mindestens einen Termin wählen.');
-    const kurs = neuerKurs(typ, { nr: naechsteNr(ctx.zustand.kurse, typ.id, 'manuell'), herkunft: 'manuell', d, tl: true });
+    const roh = neuerKurs(typ, { nr: naechsteNr(ctx.zustand.kurse, typ.id, 'manuell'), herkunft: 'manuell', d, tl: true });
+    // eine unberührte Vorbelegung nimmt die jetzt freie Nummer, auch wenn inzwischen ein Kurs dazukam
+    const nr = q('#nr').value.trim() === vorbelegt ? String(roh.nr) : q('#nr').value;
+    const r = aendereTitel([...ctx.zustand.kurse, roh], roh.id, { nr, zusatz: q('#zusatz').value });
+    if (!r.ok) return melde('Nicht angelegt', r.grund === 'doppelt'
+      ? 'Diese Nummer hat schon ein manueller Kurs dieses Typs.' : 'Die Nummer muss eine ganze Zahl ab 1 sein.');
+    const kurs = r.kurs;
     kurs.cmas = typ.id === 'owd' && cmas;
     kurs.badges = typ.id === 'owd' && istFerien() ? ['Ferienkurs'] : [];
     ctx.aendere(z => {

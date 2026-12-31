@@ -55,6 +55,8 @@ test('jede aufklappbare Zeile hat das Chevron', () => {
 // Funde aus dem Review zu 1.1.0
 const regel = sel => regeln.filter(([s]) => s === sel).map(([, d]) => d).join(';');
 
+test('Abschnitte mit Datum kleben nicht am Kartenrand', () => assert.match(regel('details.karte.block summary'), /padding:var\(--abstand-2\) 0/));
+
 test('der Hinweis beim neuen Kurs hat Abstand zur Linie', () => assert.match(regel('.info:not(:empty)'), /margin-top:var\(--abstand-3\)/));
 test('mehrzeilige Eingaben haben mindestens 16 px', () => assert.match(regel('textarea'), /font-size:var\(--text-l\)/));
 test('Kopfknopf hat die Knopf-Rundung aus Runde 27', () => assert.match(regel('.kopfknopf'), /border-radius:var\(--rund-knopf\)/));

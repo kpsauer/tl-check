@@ -1,7 +1,7 @@
 // Einlesen: veröffentlichte Termine holen, Änderungen prüfen und übernehmen
 import { esc, nav, PFAD_EINSTELLUNGEN, zahl } from '../ui/html.js';
 import { icon } from '../icons.js';
-import { kurz } from '../datum.js';
+import { kurz, laufStunde } from '../datum.js';
 import { frage, melde } from '../ui/popup.js';
 import { kursName } from '../kurs.js';
 import { vergleiche, wendeAn, merkeStand, pruefeTermine, nichtGeprueft } from '../einlesen.js';
@@ -26,7 +26,7 @@ export function zeige(host, ctx) {
   host.innerHTML = `${nav({ zurueck: PFAD_EINSTELLUNGEN })}
     <div class="kopf"><h1>Einlesen</h1></div>
     <div id="quellen"></div>
-    <p class="klein lauf">GitHub liest die Webseite montags.<br><a href="${LAUF}" target="_blank" rel="noopener">Jetzt lesen lassen ${icon('extern', 14)}</a></p>
+    <p class="klein lauf">GitHub liest die Webseite montags ab etwa ${laufStunde()} Uhr.<br><a href="${LAUF}" target="_blank" rel="noopener">Jetzt lesen lassen ${icon('extern', 14)}</a></p>
     <div id="ergebnis"></div>
     <div class="leiste" id="leiste" hidden><button type="button" class="btn leise" id="abbrechen">Abbrechen</button><button type="button" class="btn" id="uebernehmen">Übernehmen</button></div>`;
   const q = s => host.querySelector(s);

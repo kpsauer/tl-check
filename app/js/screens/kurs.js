@@ -7,7 +7,7 @@ import { editor } from '../ui/editor.js';
 import { icon } from '../icons.js';
 import { leer } from '../ui/leer.js';
 import { kurz } from '../datum.js';
-import { verschiebeTheorie } from '../termine.js';
+import { verschiebeTheorie, startDatum } from '../termine.js';
 import { bloeckeVon, stand, fortschritt, naechsterTeil, setzeHaken, alleHaken, setzeDatum, kursName, speichereBearbeitung, komplett, folgeSatz, abdruckListe, badgesVon, eigeneBadges, BADGES } from '../kurs.js';
 import { abweichungen, warnungen, ignoriere, uebernimm, setzeZurueck, weichtAb } from '../abweichung.js';
 import { loescheKurs } from '../zustand.js';
@@ -94,7 +94,7 @@ export function zeige(host, ctx, { id }) {
   async function aendereDatum(blockId) {
     const k = kurs(), titel = bloeckeVon(k, typ()).find(b => b.id === blockId).titel;
     const alt = k.d[blockId] || '', web = k.web[blockId];
-    const neu = await datumsBlatt(titel, alt, k.vonHand[blockId] && web ? { text: `Zurück auf ${kurz(web)} (${quelle(k)})`, wert: web } : null);
+    const neu = await datumsBlatt(titel, alt || startDatum(k.typ, bloeckeVon(k, typ()), k.d, ctx.zustand.einstellungen, blockId), k.vonHand[blockId] && web ? { text: `Zurück auf ${kurz(web)} (${quelle(k)})`, wert: web } : null);
     if (!neu || neu === alt) return;
     const andere = blockId === 'theorie' ? verschiebeTheorie(k, neu, ctx.zustand.einstellungen) : [];
     aendere(x => setzeDatum(x, blockId, neu));
