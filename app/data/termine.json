@@ -1,7 +1,7 @@
 {
  "quellen": {
   "owd": {
-   "gelesen": "2026-12-31T18:43:55.936Z",
+   "gelesen": "2027-01-01T07:01:18.667Z",
    "fehler": null,
    "kurse": [
     {
@@ -159,7 +159,7 @@
    ]
   },
   "nx": {
-   "gelesen": "2026-12-31T18:43:55.936Z",
+   "gelesen": "2027-01-01T07:01:18.667Z",
    "fehler": null,
    "kurse": [
     {
@@ -210,7 +210,7 @@
    ]
   },
   "dry": {
-   "gelesen": "2026-12-31T18:43:55.936Z",
+   "gelesen": "2027-01-01T07:01:18.667Z",
    "fehler": null,
    "kurse": [
     {
@@ -248,7 +248,7 @@
    ]
   },
   "ice": {
-   "gelesen": "2026-12-31T18:43:55.936Z",
+   "gelesen": "2027-01-01T07:01:18.667Z",
    "fehler": null,
    "kurse": [
     {
@@ -265,6 +265,86 @@
      "termine": {
       "theorie": "2027-02-05",
       "praxis": "2027-02-06"
+     }
+    }
+   ]
+  },
+  "md": {
+   "gelesen": "2027-01-01T07:01:18.667Z",
+   "fehler": null,
+   "kurse": [
+    {
+     "nr": 1,
+     "artikel": "498",
+     "sku": "Master Diver 1",
+     "termine": {
+      "fw1": "2027-04-10",
+      "fw2": "2027-04-11",
+      "theorie": "2027-04-10"
+     }
+    },
+    {
+     "nr": 2,
+     "artikel": "499",
+     "sku": "Master Diver 2",
+     "termine": {
+      "fw1": "2027-07-17",
+      "fw2": "2027-07-18",
+      "theorie": "2027-07-17"
+     }
+    }
+   ]
+  },
+  "sr": {
+   "gelesen": "2027-01-01T07:01:18.667Z",
+   "fehler": null,
+   "kurse": [
+    {
+     "nr": 1,
+     "artikel": "498",
+     "sku": "Master Diver 1",
+     "termine": {
+      "fw1": "2027-04-10",
+      "fw2": "2027-04-11",
+      "theorie": "2027-04-10"
+     }
+    },
+    {
+     "nr": 2,
+     "artikel": "499",
+     "sku": "Master Diver 2",
+     "termine": {
+      "fw1": "2027-07-17",
+      "fw2": "2027-07-18",
+      "theorie": "2027-07-17"
+     }
+    }
+   ]
+  },
+  "dl": {
+   "gelesen": "2027-01-01T07:01:18.667Z",
+   "fehler": null,
+   "kurse": [
+    {
+     "artikel": "1000",
+     "sku": "Dive Leader 1",
+     "termine": {
+      "theorie": "2027-05-29",
+      "abc": "2027-05-30",
+      "fw1": "2027-06-05",
+      "fw2": "2027-06-06",
+      "pool": "2027-05-30"
+     }
+    },
+    {
+     "artikel": "4012",
+     "sku": "Dive Leader 2",
+     "termine": {
+      "theorie": "2027-08-21",
+      "abc": "2027-08-22",
+      "fw1": "2027-08-28",
+      "fw2": "2027-08-29",
+      "pool": "2027-08-22"
      }
     }
    ]
