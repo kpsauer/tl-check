@@ -196,8 +196,8 @@
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 15 Jahren, Junior ab 12 ohne Deep. Brevet ab OWD."
   }
  },
  {
@@ -279,8 +279,8 @@
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 15 Jahren, Brevet ab (A)OWD. Mind. 20 geloggte TG, AFA max. 2 Jahre alt."
   }
  },
  {
@@ -403,8 +403,8 @@
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 18 Jahren, Brevet ab Master Diver. Mind. 65 geloggte TG, ärztliches Attest."
   }
  },
  {
@@ -615,23 +615,62 @@
   "kurz": "PB",
   "name": "Perfect Buoyancy",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "pb-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "pb-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "pb-vor-3", "text": "Alter ab 10, Eltern besprechen und gegenzeichnen"},
+     {"id": "pb-vor-4", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "pb-vor-5", "text": "Attest oder Selbstauskunft"},
+     {"id": "pb-vor-6", "text": "Record Card, Datenschutz"},
+     {"id": "pb-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "pb-theorie-1", "text": "Atmung und Tarierung"},
+     {"id": "pb-theorie-2", "text": "Bleimenge, Verteilung der Gewichte, Wasserlage"},
+     {"id": "pb-theorie-3", "text": "Tariersysteme"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "pb-praxis-1", "text": "Mind. 2 Tauchgänge, unter 15 Jahren max. 12 m"},
+     {"id": "pb-praxis-2", "text": "Bleimenge bestimmen"},
+     {"id": "pb-praxis-3", "text": "Pivotieren am Poolboden"},
+     {"id": "pb-praxis-4", "text": "Über die Atmung tarieren, frei schwebend"},
+     {"id": "pb-praxis-5", "text": "In verschiedenen Tiefen über den Inflator tarieren"},
+     {"id": "pb-praxis-6", "text": "Hoovering: senkrecht über den Inflator"},
+     {"id": "pb-praxis-7", "text": "In verschiedenen Tiefen mit dem Mund tarieren"},
+     {"id": "pb-praxis-8", "text": "Debriefing"},
+     {"id": "pb-praxis-9", "text": "Unterschrift TRC Theorie und Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "pb-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "pb-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "pb-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 10 Jahren, Brevet ab OWD. Mind. 2 TG."
   }
  },
  {
@@ -774,8 +813,8 @@
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 15 Jahren, Junior ab 12. Brevet ab (J-)AOWD, AFA max. 2 Jahre alt."
   }
  },
  {
@@ -845,8 +884,8 @@
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 15 Jahren, Brevet ab OWD, SK Navigation. Mind. 2 TG."
   }
  },
  {
@@ -982,23 +1021,71 @@
   "kurz": "NIGHT",
   "name": "Night Diving",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "night-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "night-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "night-vor-3", "text": "Alter ab 12, Eltern besprechen und gegenzeichnen"},
+     {"id": "night-vor-4", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "night-vor-5", "text": "Attest oder Selbstauskunft"},
+     {"id": "night-vor-6", "text": "Navigation und Perfect Buoyancy, sonst Checktauchgang"},
+     {"id": "night-vor-7", "text": "Record Card, Datenschutz"},
+     {"id": "night-vor-8", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "night-theorie-1", "text": "Tauchplatz wählen und bewerten"},
+     {"id": "night-theorie-2", "text": "Planung und Vorbereitung"},
+     {"id": "night-theorie-3", "text": "Lampen: Stärke, Brenndauer, Anzahl, Leuchtstäbe"},
+     {"id": "night-theorie-4", "text": "Veränderte Bedingungen bei Nacht"},
+     {"id": "night-theorie-5", "text": "Sicherheit: Ausstieg markieren, UW-Nachtzeichen, Notfallplan"},
+     {"id": "night-theorie-6", "text": "Navigationshilfen"},
+     {"id": "night-theorie-7", "text": "Besonderheiten vom Boot"},
+     {"id": "night-theorie-8", "text": "Unterwasserwelt, Gewässerschutz"},
+     {"id": "night-theorie-9", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "night-praxis-1", "text": "Mind. 2 Tauchgänge, max. 15 m, unter 15 Jahren max. 12 m, Nullzeit"},
+     {"id": "night-praxis-2", "text": "TG 1: flaches Ufergebiet, Tauchplatz kennenlernen"},
+     {"id": "night-praxis-3", "text": "TG 2: bei Dunkelheit"},
+     {"id": "night-praxis-4", "text": "Tauchplatz, Ufer, Ein- und Ausstiege beurteilen"},
+     {"id": "night-praxis-5", "text": "Planung vor Ort"},
+     {"id": "night-praxis-6", "text": "Sicherheitsvorkehrungen wie in der Theorie"},
+     {"id": "night-praxis-7", "text": "Kommunikation und Lampenzeichen"},
+     {"id": "night-praxis-8", "text": "Navigation: Kompass, Gelände, Mond, Lichtsignale"},
+     {"id": "night-praxis-9", "text": "Sicherer Ein- und Ausstieg"},
+     {"id": "night-praxis-10", "text": "Debriefing"},
+     {"id": "night-praxis-11", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "night-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "night-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "night-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 12 Jahren, Brevet ab OWD. Max. 15 m, unter 15 Jahren 12 m."
   }
  },
  {
@@ -1222,23 +1309,68 @@
   "kurz": "RIVER",
   "name": "River Diving",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "river-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "river-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "river-vor-3", "text": "Alter ab 15, Eltern besprechen und gegenzeichnen"},
+     {"id": "river-vor-4", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "river-vor-5", "text": "Attest oder Selbstauskunft"},
+     {"id": "river-vor-6", "text": "Record Card, Datenschutz"},
+     {"id": "river-vor-7", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "river-theorie-1", "text": "Reiz des Flusses: klares Wasser, Landschaft, Fische, Pflanzen, Strömung"},
+     {"id": "river-theorie-2", "text": "Gefahren"},
+     {"id": "river-theorie-3", "text": "Strömungen im Fluss, Unterschied zum Drift Diving"},
+     {"id": "river-theorie-4", "text": "Umwelt"},
+     {"id": "river-theorie-5", "text": "Besondere Ausrüstung, Materialtransport"},
+     {"id": "river-theorie-6", "text": "Tauchplatz, Zugänge, Ausweichvariante"},
+     {"id": "river-theorie-7", "text": "Tageszeit (Sonnenstand), Gewässerstand prüfen"},
+     {"id": "river-theorie-8", "text": "Rettungskette"},
+     {"id": "river-theorie-9", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "river-praxis-1", "text": "Mind. 2 Tauchgänge"},
+     {"id": "river-praxis-2", "text": "Ausrüstung vorbereiten: Sicherungsseile, Ersatzteile, Lampen, Erste Hilfe"},
+     {"id": "river-praxis-3", "text": "Tauchgangplanung und Briefing"},
+     {"id": "river-praxis-4", "text": "Position der Partner unter Wasser"},
+     {"id": "river-praxis-5", "text": "Verhalten bei Trennung und im Notfall"},
+     {"id": "river-praxis-6", "text": "Eventuelle Seilsicherungen"},
+     {"id": "river-praxis-7", "text": "Strömungsstärken nutzen: Uferbereich, Strommitte"},
+     {"id": "river-praxis-8", "text": "Debriefing"},
+     {"id": "river-praxis-9", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "river-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "river-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "river-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
-   "an": false,
-   "text": ""
+   "an": true,
+   "text": "Ab 15 Jahren, Brevet ab OWD. Mind. 2 TG."
   }
  },
  {
