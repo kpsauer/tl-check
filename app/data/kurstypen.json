@@ -205,18 +205,77 @@
   "kurz": "MD",
   "name": "Master Diver",
   "gruppe": "Kurse",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "md-vor-1", "text": "Alter ab 15"},
+     {"id": "md-vor-2", "text": "Brevet (A)OWD oder vergleichbar"},
+     {"id": "md-vor-3", "text": "SK Navigation, Deep, Stress & Rescue"},
+     {"id": "md-vor-4", "text": "Zwei weitere SK nach Wahl"},
+     {"id": "md-vor-5", "text": "Advanced First Aid, max. 2 Jahre alt"},
+     {"id": "md-vor-6", "text": "Attest oder Selbstauskunft"},
+     {"id": "md-vor-7", "text": "Minderjährige: Einverständnis"},
+     {"id": "md-vor-8", "text": "Vertragspartner Tauchschule"},
+     {"id": "md-vor-9", "text": "Record Card, Datenschutz"},
+     {"id": "md-vor-10", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "md-theorie-1", "text": "Unfallvermeidung: Stress, Fitness, Ausrüstung, Wetter, Planung"},
+     {"id": "md-theorie-2", "text": "Stress erkennen: Krampf, Erschöpfung, Atemnot, Panik, Bewusstlosigkeit"},
+     {"id": "md-theorie-3", "text": "Deko-Unfall, AGE, Ertrinken, Lebewesen"},
+     {"id": "md-theorie-4", "text": "Rettung, Bergung, Transport"},
+     {"id": "md-theorie-5", "text": "Erste Hilfe, HLW, Rettungskette, Neuro-Check"},
+     {"id": "md-theorie-6", "text": "Protokolle, Ausrüstung sichern, Angehörige"},
+     {"id": "md-theorie-7", "text": "Notfallkoffer, O2, AED, Signalmittel"},
+     {"id": "md-theorie-8", "text": "Unterschrift TRC S&R Theorie"}
+    ]
    },
    {
-    "id": "praxis",
-    "titel": "Praxis",
+    "id": "fw1",
+    "titel": "Freiwasser Tag 1",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "md-fw1-1", "text": "Briefing"},
+     {"id": "md-fw1-2", "text": "2 Tauchgänge, Rettungsaufstiege max. 9 m"},
+     {"id": "md-fw1-3", "text": "Taucher in Panik"},
+     {"id": "md-fw1-4", "text": "Erschöpft, verletzt, bewusstlos: an der Oberfläche"},
+     {"id": "md-fw1-5", "text": "Erschöpft, verletzt, bewusstlos: unter Wasser"},
+     {"id": "md-fw1-6", "text": "Debriefing"}
+    ]
+   },
+   {
+    "id": "fw2",
+    "titel": "Freiwasser Tag 2",
+    "datum": true,
+    "punkte": [
+     {"id": "md-fw2-1", "text": "Briefing"},
+     {"id": "md-fw2-2", "text": "2 Tauchgänge, Rettungsaufstiege max. 9 m"},
+     {"id": "md-fw2-3", "text": "Rettung an Land und ins Boot"},
+     {"id": "md-fw2-4", "text": "Erste Hilfe bis Reanimation, Rettungskette"},
+     {"id": "md-fw2-5", "text": "Debriefing"},
+     {"id": "md-fw2-6", "text": "Unterschrift TRC S&R Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "md-ende-1", "text": "Mind. 20 geloggte Tauchgänge"},
+     {"id": "md-ende-2", "text": "Weg zum Dive Leader erklärt"},
+     {"id": "md-ende-3", "text": "Nur auf eigenem Niveau tauchen"},
+     {"id": "md-ende-4", "text": "Unterschrift TRC Brevet"},
+     {"id": "md-ende-5", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
@@ -229,18 +288,118 @@
   "kurz": "DL",
   "name": "Dive Leader",
   "gruppe": "Kurse",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "dl-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "dl-vor-2", "text": "Alter ab 18, mind. 65 geloggte Tauchgänge"},
+     {"id": "dl-vor-3", "text": "Vertragspartner Tauchschule"},
+     {"id": "dl-vor-4", "text": "Master Diver oder vergleichbar, samt SK"},
+     {"id": "dl-vor-5", "text": "Advanced First Aid oder Erste Hilfe, max. 2 Jahre alt"},
+     {"id": "dl-vor-6", "text": "Ärztliches Attest"},
+     {"id": "dl-vor-7", "text": "Eigene Ausrüstung auf Instructorniveau"},
+     {"id": "dl-vor-8", "text": "Record Card, Datenschutz"},
+     {"id": "dl-vor-9", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dl-theorie-1", "text": "Wiederholung MD und SK: Navi, DGM, Deep, AFA, S&R"},
+     {"id": "dl-theorie-2", "text": "Bestimmungen: Brevetgrenzen, Versicherung, Haftung"},
+     {"id": "dl-theorie-3", "text": "Ausrüstung: Trocki, Regler, Ventile, Vereisung, Kompressor, Lampen"},
+     {"id": "dl-theorie-4", "text": "Physik: Gaslöslichkeit, Gasdichte, Joule-Thomson"},
+     {"id": "dl-theorie-5", "text": "Medizin: PFO, Air Trapping, Druckkammer, Ertrinken, Temperatur, Psyche, Gasvergiftung"},
+     {"id": "dl-theorie-6", "text": "Tauchpraxis: Planung, Boot, Bergsee, Eis, Wrack, Nacht, Nitrox"},
+     {"id": "dl-theorie-7", "text": "Umwelt: Gewässerschutz, Jahreszeiten"},
+     {"id": "dl-theorie-8", "text": "DGM: Aufgaben, Tauchplatz und Partner einschätzen"},
+     {"id": "dl-theorie-9", "text": "DGM: Briefing, Gruppen, Formation, Kommunikation"},
+     {"id": "dl-theorie-10", "text": "DGM: Ein-/Ausstieg, Ab-/Auftauchen, Zwischenfälle, Navigation"},
+     {"id": "dl-theorie-11", "text": "Theorieprüfung"},
+     {"id": "dl-theorie-12", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
-    "id": "praxis",
-    "titel": "Praxis",
+    "id": "abc",
+    "titel": "ABC",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dl-abc-1", "text": "60 s Zeittauchen, ca. 10 m Strecke"},
+     {"id": "dl-abc-2", "text": "Streckentauchen 45 m, mit Neopren 40 m"},
+     {"id": "dl-abc-3", "text": "300 m Schwimmen ohne Hilfsmittel"},
+     {"id": "dl-abc-4", "text": "60 min Schnorcheln, 1.500 m, je 15 min Brust, Seite, Rücken, eine Flosse"},
+     {"id": "dl-abc-5", "text": "150 m anschnorcheln, Taucher aus 7,5 m bergen, 150 m transportieren (3 Griffe)"},
+     {"id": "dl-abc-6", "text": "Palstek in 5 m"},
+     {"id": "dl-abc-7", "text": "Unterschrift TRC ABC"}
+    ]
+   },
+   {
+    "id": "pool",
+    "titel": "Pool / begr. Freiwasser",
+    "datum": true,
+    "punkte": [
+     {"id": "dl-pool-1", "text": "Eine Aktivität leiten: Planung, Briefing, Aufsicht, Probleme lösen, Nachbesprechung"},
+     {"id": "dl-pool-2", "text": "Montage, Inspektion, Pflege am Wasser"},
+     {"id": "dl-pool-3", "text": "Ein-/Ausstiege, richtige Gewichtung"},
+     {"id": "dl-pool-4", "text": "Ab-/Aufstiege, Tarierung, Schwimmen unter Wasser"},
+     {"id": "dl-pool-5", "text": "Schnorchel und Regler ausblasen, Regler wiederfinden"},
+     {"id": "dl-pool-6", "text": "Maske ausblasen, ab- und aufsetzen, Übungen ohne Maske"},
+     {"id": "dl-pool-7", "text": "Buddy-System, Problemlösung, Out-of-Air-Alternativen"},
+     {"id": "dl-pool-8", "text": "Schnorcheln an der Oberfläche mit Gerät"},
+     {"id": "dl-pool-9", "text": "Blei: Schnellabwurf, unter Wasser ab- und anlegen"}
+    ]
+   },
+   {
+    "id": "fw1",
+    "titel": "Freiwasser Tag 1",
+    "datum": true,
+    "punkte": [
+     {"id": "dl-fw1-1", "text": "Briefing"},
+     {"id": "dl-fw1-2", "text": "2 Tauchgänge, je TG eine Aufstiegsübung"},
+     {"id": "dl-fw1-3", "text": "Gruppe ausrüsten, Bleicheck, Funktionstest"},
+     {"id": "dl-fw1-4", "text": "Boje in 20 m setzen, am Ende einholen"},
+     {"id": "dl-fw1-5", "text": "Gruppe 1 bis 2 m über Grund halten"},
+     {"id": "dl-fw1-6", "text": "Aufstieg ohne Flossen von 20 auf 5 m, Stopp auf 10 m"},
+     {"id": "dl-fw1-7", "text": "DGM: Tauchplatz wählen, Gruppe zusammenstellen, Briefing"},
+     {"id": "dl-fw1-8", "text": "DGM: Ein-/Ausstieg, Ab-/Aufstieg organisieren"},
+     {"id": "dl-fw1-9", "text": "Debriefing"}
+    ]
+   },
+   {
+    "id": "fw2",
+    "titel": "Freiwasser Tag 2",
+    "datum": true,
+    "punkte": [
+     {"id": "dl-fw2-1", "text": "Briefing"},
+     {"id": "dl-fw2-2", "text": "3 Tauchgänge, je TG eine Aufstiegsübung"},
+     {"id": "dl-fw2-3", "text": "Zweitautomat in 20 m, Aufstieg mit Gruppe, 1 min auf 10 m, 3 min auf 5 m, SMB"},
+     {"id": "dl-fw2-4", "text": "Verunfallten aus 15 m retten, 100 m transportieren, an Land oder Boot"},
+     {"id": "dl-fw2-5", "text": "Blei: Schnellabwurf, unter Wasser ab- und anlegen"},
+     {"id": "dl-fw2-6", "text": "Notfallplan erstellen, Gruppe einweisen"},
+     {"id": "dl-fw2-7", "text": "20 min Schnorcheln mit DTG"},
+     {"id": "dl-fw2-8", "text": "Rettungskette erklären"},
+     {"id": "dl-fw2-9", "text": "DGM: Gruppendisziplin, beobachten, Boje am Sicherheitsstopp"},
+     {"id": "dl-fw2-10", "text": "Debriefing"},
+     {"id": "dl-fw2-11", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "dl-ende-1", "text": "Mind. 40 Ausbildungsstunden"},
+     {"id": "dl-ende-2", "text": "SK Dive Group Management brevetiert"},
+     {"id": "dl-ende-3", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "dl-ende-4", "text": "Unterschrift TRC Brevet"},
+     {"id": "dl-ende-5", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
@@ -544,18 +703,74 @@
   "kurz": "S&R",
   "name": "Stress & Rescue",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "sr-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "sr-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "sr-vor-3", "text": "Alter ab 15, Junior ab 12"},
+     {"id": "sr-vor-4", "text": "Minderjährige: Einverständnis"},
+     {"id": "sr-vor-5", "text": "Brevet (J-)AOWD oder vergleichbar"},
+     {"id": "sr-vor-6", "text": "Advanced First Aid, max. 2 Jahre alt"},
+     {"id": "sr-vor-7", "text": "Attest oder Selbstauskunft"},
+     {"id": "sr-vor-8", "text": "Record Card, Datenschutz"},
+     {"id": "sr-vor-9", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "sr-theorie-1", "text": "Unfallvermeidung: Stress, Fitness, Ausrüstung, Wetter, Planung"},
+     {"id": "sr-theorie-2", "text": "Stress erkennen: Krampf, Erschöpfung, Atemnot, Panik, Bewusstlosigkeit"},
+     {"id": "sr-theorie-3", "text": "Deko-Unfall, AGE, Ertrinken, Lebewesen"},
+     {"id": "sr-theorie-4", "text": "Rettung, Bergung, Transport"},
+     {"id": "sr-theorie-5", "text": "Erste Hilfe, HLW, Rettungskette, Neuro-Check"},
+     {"id": "sr-theorie-6", "text": "Protokolle, Ausrüstung sichern, Angehörige"},
+     {"id": "sr-theorie-7", "text": "Notfallkoffer, O2, AED, Signalmittel"},
+     {"id": "sr-theorie-8", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
-    "id": "praxis",
-    "titel": "Praxis",
+    "id": "fw1",
+    "titel": "Freiwasser Tag 1",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "sr-fw1-1", "text": "Briefing"},
+     {"id": "sr-fw1-2", "text": "2 Tauchgänge, Rettungsaufstiege max. 9 m"},
+     {"id": "sr-fw1-3", "text": "Taucher in Panik"},
+     {"id": "sr-fw1-4", "text": "Erschöpft, verletzt, bewusstlos: an der Oberfläche"},
+     {"id": "sr-fw1-5", "text": "Erschöpft, verletzt, bewusstlos: unter Wasser"},
+     {"id": "sr-fw1-6", "text": "Debriefing"}
+    ]
+   },
+   {
+    "id": "fw2",
+    "titel": "Freiwasser Tag 2",
+    "datum": true,
+    "punkte": [
+     {"id": "sr-fw2-1", "text": "Briefing"},
+     {"id": "sr-fw2-2", "text": "2 Tauchgänge, Rettungsaufstiege max. 9 m"},
+     {"id": "sr-fw2-3", "text": "Rettung an Land und ins Boot"},
+     {"id": "sr-fw2-4", "text": "Erste Hilfe bis Reanimation, Rettungskette"},
+     {"id": "sr-fw2-5", "text": "Debriefing"},
+     {"id": "sr-fw2-6", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "sr-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "sr-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "sr-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {
@@ -568,18 +783,65 @@
   "kurz": "DGM",
   "name": "Dive Group Management",
   "gruppe": "Specialties",
+  "vorlaeufig": true,
   "bloecke": [
+   {
+    "id": "vor",
+    "titel": "Vor dem Kurs",
+    "datum": false,
+    "punkte": [
+     {"id": "dgm-vor-1", "text": "Ablauf, Bedingungen, Versicherung"},
+     {"id": "dgm-vor-2", "text": "Vertragspartner Tauchschule"},
+     {"id": "dgm-vor-3", "text": "Alter ab 15"},
+     {"id": "dgm-vor-4", "text": "Minderjährige: Einverständnis"},
+     {"id": "dgm-vor-5", "text": "Brevet OWD oder vergleichbar"},
+     {"id": "dgm-vor-6", "text": "SK Navigation (Stress & Rescue empfohlen)"},
+     {"id": "dgm-vor-7", "text": "Attest oder Selbstauskunft"},
+     {"id": "dgm-vor-8", "text": "Record Card, Datenschutz"},
+     {"id": "dgm-vor-9", "text": "Unterschrift TRC Voraussetzungen"}
+    ]
+   },
    {
     "id": "theorie",
     "titel": "Theorie",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dgm-theorie-1", "text": "Aufgaben des Gruppenführers"},
+     {"id": "dgm-theorie-2", "text": "Tauchplatz und Tauchpartner einschätzen"},
+     {"id": "dgm-theorie-3", "text": "Briefing und Nachbriefing"},
+     {"id": "dgm-theorie-4", "text": "Gruppeneinteilung, Formation"},
+     {"id": "dgm-theorie-5", "text": "Ein-/Ausstieg, Ab-/Auftauchen organisieren"},
+     {"id": "dgm-theorie-6", "text": "Kommunikation in der Gruppe"},
+     {"id": "dgm-theorie-7", "text": "Zwischenfälle: beobachten, entscheiden, reagieren"},
+     {"id": "dgm-theorie-8", "text": "Rolle der Navigation"},
+     {"id": "dgm-theorie-9", "text": "Unterschrift TRC Theorie"}
+    ]
    },
    {
     "id": "praxis",
     "titel": "Praxis",
     "datum": true,
-    "punkte": []
+    "punkte": [
+     {"id": "dgm-praxis-1", "text": "Mind. 2 Tauchgänge, 2er oder 3er Gruppen mit Assistenz oder TL"},
+     {"id": "dgm-praxis-2", "text": "Tauchplatz nach Qualifikation auswählen"},
+     {"id": "dgm-praxis-3", "text": "Gruppe zusammenstellen und organisieren"},
+     {"id": "dgm-praxis-4", "text": "Briefing durchführen"},
+     {"id": "dgm-praxis-5", "text": "Ein-/Ausstieg, Ab-/Aufstieg organisieren"},
+     {"id": "dgm-praxis-6", "text": "Gruppendisziplin, beobachten, Probleme erkennen"},
+     {"id": "dgm-praxis-7", "text": "Boje am Sicherheitsstopp, Gruppe kontrollieren"},
+     {"id": "dgm-praxis-8", "text": "Debriefing"},
+     {"id": "dgm-praxis-9", "text": "Unterschrift TRC Praxis"}
+    ]
+   },
+   {
+    "id": "ende",
+    "titel": "Abschluss",
+    "datum": false,
+    "punkte": [
+     {"id": "dgm-ende-1", "text": "Leistungsstand und Weiterbildung besprochen"},
+     {"id": "dgm-ende-2", "text": "Unterschrift TRC Brevet"},
+     {"id": "dgm-ende-3", "text": "Kartenantrag online abgeschickt"}
+    ]
    }
   ],
   "info": {

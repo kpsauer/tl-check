@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseKurse } from '../scripts/parser.mjs';
+import { parseKurse, parseVerweise } from '../scripts/parser.mjs';
 
 const daten = p => JSON.parse(readFileSync(new URL('../app/data/' + p, import.meta.url), 'utf8'));
 const OWD = { 'Theorie': ['theorie'], 'Theorie & Pool': ['theorie', 'pool'], 'Pool': ['pool'], 'Freiwasser': ['fw12', 'fw34'] };
@@ -97,12 +97,37 @@ test('derselbe Artikel zweimal im selben Jahr ist ein Fehler', () => {
 test('quellen.json passt zu den Vorlagen', () => {
   const typen = daten('kurstypen.json').typen ?? daten('kurstypen.json');
   const quellen = daten('quellen.json');
-  assert.deepEqual(quellen.map(q => q.typ), ['owd', 'nx', 'dry', 'ice']);
-  for (const q of quellen) {
+  assert.deepEqual(quellen.map(q => q.typ), ['owd', 'nx', 'dry', 'ice', 'md', 'sr', 'dl']);
+  const datumsBloecke = typ => typen.find(t => t.id === typ).bloecke.filter(b => b.datum).map(b => b.id);
+  for (const [i, q] of quellen.entries()) {
     assert.match(q.url, /^https:\/\/www\.divesport\.de\/kurs\//);
-    const bloecke = typen.find(t => t.id === q.typ).bloecke.filter(b => b.datum).map(b => b.id);
-    for (const id of [...Object.values(q.zuordnung ?? {}).flat(), ...(q.folge ?? [])]) assert.ok(bloecke.includes(id), `${q.typ}: ${id}`);
+    const bloecke = datumsBloecke(q.typ);
+    const genannt = [...Object.values(q.zuordnung ?? {}).flat(), ...(q.folge ?? []), ...Object.entries(q.auch ?? {}).flat()];
+    for (const id of genannt) assert.ok(bloecke.includes(id), `${q.typ}: ${id}`);
+    if (!q.siehe) continue;
+    // die verwiesene Quelle muss vorher gelesen werden und dieselben Datums-Abschnitte haben
+    assert.ok(quellen.slice(0, i).some(x => x.typ === q.siehe), `${q.typ}: ${q.siehe} steht nicht davor`);
+    assert.deepEqual(datumsBloecke(q.siehe), bloecke);
   }
+});
+
+test('auch: ein Abschnitt ohne eigene Zeile bekommt das Datum eines anderen', () => {
+  const html = kurs(1, ['Sa. 10.04.2027 (Freiwasser, von 08:30 Uhr)', 'So. 11.04.2027 (Freiwasser, von 08:30 Uhr)']);
+  const r = parseKurse(html, { Freiwasser: ['fw1', 'fw2'] }, [], { auch: { theorie: 'fw1' } });
+  assert.deepEqual(r.kurse[0].termine, { fw1: '2027-04-10', fw2: '2027-04-11', theorie: '2027-04-10' });
+});
+
+// Seiten, die statt Terminen auf einen anderen Kurs verweisen
+const verweis = (nr, text) => `<table><tr><td>Stress+Rescue:<br>Kursnummer ${nr}</td><td>${text}</td></tr></table>`;
+
+test('Verweise: Nummern, bei denen "siehe ..." steht', () => {
+  const html = verweis(1, 'siehe Master Diver') + verweis(2, 'siehe&nbsp;Master Diver');
+  assert.deepEqual(parseVerweise(html, 'Master Diver'), { nummern: [1, 2], fehler: [] });
+});
+
+test('Verweise: eine Nummer ohne Verweis und eine Seite ohne Nummern sind Fehler', () => {
+  assert.match(parseVerweise(verweis(1, 'siehe Master Diver') + verweis(2, 'So. 11.04.2027'), 'Master Diver').fehler[0], /Kurs 2/);
+  assert.match(parseVerweise('<p>Wartung</p>', 'Master Diver').fehler[0], /Keine Kurse/);
 });
 
 // Seiten ohne Kursnummer: jeder Buchen-Knopf schließt einen Termin ab
@@ -129,4 +154,19 @@ test('ohne Kursnummer: Knopf ohne Datum, falsche Anzahl und fehlender Knopf sind
   assert.match(parseKurse(block(['Termin 1:', '22. Januar 2027'], '1'), {}, [], ICE).fehler[0], /1 Daten/);
   assert.match(parseKurse(block(['Termin 1:', '22. & 23. Januar 2027'], '1') + '<p>Termin 2:</p>', {}, [], ICE).fehler[0], /kein Buchen-Knopf/);
   assert.match(parseKurse('<p>leer</p>', DRY, [], { ohneNummer: true }).fehler[0], /Keine Kurse/);
+});
+
+test('Verweise: anders beschrifteter Kurs und doppelte Nummer sind Fehler', () => {
+  const anders = verweis(1, 'siehe Master Diver') + '<p>Kurstermin 2</p><p>siehe Master Diver</p>';
+  assert.match(parseVerweise(anders, 'Master Diver').fehler[0], /1 Kursnummern, aber 2 Verweise/);
+  const doppelt = verweis(1, 'siehe Master Diver') + verweis(1, 'siehe Master Diver');
+  assert.match(parseVerweise(doppelt, 'Master Diver').fehler[0], /Kurs 1 doppelt/);
+});
+
+test('Dive Leader: vier Tage je Termin, Pool am selben Tag wie ABC', () => {
+  const q = daten('quellen.json').find(x => x.typ === 'dl');
+  const html = block(['DL', 'Termin 1', 'Sa. 29.05. &amp; So. 30.05.2027 (von 08:30 - 16:00 Uhr)', 'Sa. 05.06. &amp; So. 06.06.2027 (von 08:30 - 16:00 Uhr)'], '1000');
+  const r = parseKurse(html, q.zuordnung, [], q);
+  assert.deepEqual(r.fehler, []);
+  assert.deepEqual(r.kurse[0].termine, { theorie: '2027-05-29', abc: '2027-05-30', fw1: '2027-06-05', fw2: '2027-06-06', pool: '2027-05-30' });
 });

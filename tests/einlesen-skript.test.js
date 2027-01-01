@@ -53,3 +53,30 @@ test('Optionen der Quelle gehen an den Parser', async () => {
   assert.equal(r.quellen.dry.fehler, null);
   assert.equal(r.quellen.dry.kurse.length, 1);
 });
+
+// S&R hat keine eigenen Termine, die Seite verweist auf den Master Diver
+const VERWEIS = [
+  { typ: 'md', url: 'md', zuordnung: { Theorie: ['theorie'] } },
+  { typ: 'sr', url: 'sr', siehe: 'md', verweis: 'Master Diver' },
+];
+const srSeite = (...nrn) => nrn.map(nr => `<p>Kursnummer ${nr}</p><p>siehe Master Diver</p>`).join('');
+const srAlt = { gelesen: '2027-01-01T06:00:00.000Z', fehler: null, kurse: [{ nr: 9 }] };
+const verweisLauf = (md, sr) => lauf(VERWEIS, { quellen: { sr: srAlt } }, async url => url === 'md' ? md : sr, JETZT).then(r => r.quellen.sr);
+
+test('Verweis: gleiche Nummer bekommt Termine und Artikel der anderen Quelle', async () => {
+  const q = await verweisLauf(seite(1, 2), srSeite(2));
+  assert.equal(q.fehler, null);
+  assert.deepEqual(q.kurse, [{ nr: 2, artikel: '352', sku: '', termine: { theorie: '2027-02-12' } }]);
+});
+
+test('Verweis: Fehler der anderen Quelle lässt den alten Stand stehen', async () => {
+  const q = await verweisLauf('<p>Wartung</p>', srSeite(1));
+  assert.deepEqual(q.kurse, srAlt.kurse);
+  assert.match(q.fehler, /md/);
+});
+
+test('Verweis: unbekannte Nummer ist ein Fehler', async () => {
+  const q = await verweisLauf(seite(1), srSeite(1, 3));
+  assert.deepEqual(q.kurse, srAlt.kurse);
+  assert.match(q.fehler, /Kurs 3: bei md/);
+});

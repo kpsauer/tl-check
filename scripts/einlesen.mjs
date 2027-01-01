@@ -2,7 +2,19 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseKurse } from './parser.mjs';
+import { parseKurse, parseVerweise } from './parser.mjs';
+
+// Die Termine kommen aus der verwiesenen Quelle, gesucht wird nach der Kursnummer
+function ausVerweis(html, { siehe, verweis }, quelle) {
+  if (!quelle || quelle.fehler) throw new Error(`Quelle ${siehe} konnte nicht gelesen werden`);
+  const { nummern, fehler } = parseVerweise(html, verweis);
+  const kurse = nummern.map(nr => {
+    const k = quelle.kurse.find(x => x.nr === nr);
+    if (!k) fehler.push(`Kurs ${nr}: bei ${siehe} nicht gefunden`);
+    return k;
+  });
+  return { kurse, fehler };
+}
 
 // Eine Quelle zählt nur ganz. Bei jedem Fehler bleibt ihr alter Stand stehen.
 export async function lauf(quellen, alt, holen, jetzt) {
@@ -10,7 +22,8 @@ export async function lauf(quellen, alt, holen, jetzt) {
   for (const { typ, url, zuordnung, badges, ...optionen } of quellen) {
     const bisher = alt.quellen[typ] ?? { gelesen: null, fehler: null, kurse: [] };
     try {
-      const r = parseKurse(await holen(url), zuordnung, badges, optionen);
+      const html = await holen(url);
+      const r = optionen.siehe ? ausVerweis(html, optionen, neu.quellen[optionen.siehe]) : parseKurse(html, zuordnung, badges, optionen);
       if (r.fehler.length) throw new Error(r.fehler.join('; '));
       neu.quellen[typ] = { gelesen: jetzt.toISOString(), fehler: null, kurse: r.kurse };
     } catch (e) {

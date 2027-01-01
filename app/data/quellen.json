@@ -22,5 +22,25 @@
     "ohneNummer": true,
     "kopf": "^Termin \\d+:",
     "folge": ["theorie", "praxis"]
+  },
+  {
+    "typ": "md",
+    "url": "https://www.divesport.de/kurs/master-diver/",
+    "zuordnung": { "Freiwasser": ["fw1", "fw2"] },
+    "auch": { "theorie": "fw1" }
+  },
+  {
+    "typ": "sr",
+    "url": "https://www.divesport.de/kurs/tauchsicherheit-rettung/",
+    "siehe": "md",
+    "verweis": "Master Diver"
+  },
+  {
+    "typ": "dl",
+    "url": "https://www.divesport.de/kurs/dive-leader/",
+    "ohneNummer": true,
+    "kopf": "Termin \\d+",
+    "folge": ["theorie", "abc", "fw1", "fw2"],
+    "auch": { "pool": "abc" }
   }
 ]

@@ -130,9 +130,28 @@ function mitNummern({ zeilen, skus }, zuordnung, badges) {
   return { kurse, fehler };
 }
 
+// Seiten ohne eigene Termine: je Kursnummer muss "siehe <ziel>" dastehen
+export function parseVerweise(html, ziel) {
+  const teile = zeilenVon(html).zeilen.join(' ').split(/Kursnummer\s*(\d+)/);
+  const nummern = [], fehler = [];
+  for (let i = 1; i < teile.length; i += 2) {
+    const nr = Number(teile[i]);
+    if (teile[i + 1].includes(`siehe ${ziel}`)) nummern.push(nr);
+    else fehler.push(`Kurs ${nr}: "siehe ${ziel}" fehlt`);
+  }
+  // ein anders beschrifteter Kurs ("Kurstermin 2") darf nicht still im vorigen verschwinden
+  const anzahl = (teile.length - 1) / 2, verweise = teile.join(' ').split(`siehe ${ziel}`).length - 1;
+  if (anzahl !== verweise) fehler.push(`${anzahl} Kursnummern, aber ${verweise} Verweise`);
+  for (const nr of new Set(nummern.filter((nr, i) => nummern.indexOf(nr) !== i))) fehler.push(`Kurs ${nr} doppelt`);
+  if (!anzahl) fehler.push('Keine Kurse auf der Seite gefunden');
+  return { nummern, fehler };
+}
+
 export function parseKurse(html, zuordnung = {}, badges = [], optionen = {}) {
   const seite = zeilenVon(html);
   const { kurse, fehler } = optionen.ohneNummer ? ohneNummern(seite, zuordnung, badges, optionen) : mitNummern(seite, zuordnung, badges);
+  // auch: ein Abschnitt ohne eigene Zeile auf der Seite übernimmt das Datum eines anderen
+  for (const [id, von] of Object.entries(optionen.auch ?? {})) for (const k of kurse) if (k.termine[von]) k.termine[id] = k.termine[von];
   // Typ, Jahr und Artikel erkennen den Kurs wieder, die Kombination muss eindeutig sein
   const schluessel = kurse.map(k => `${k.artikel} (${Object.values(k.termine).sort()[0].slice(0, 4)})`);
   for (const s of new Set(schluessel.filter((s, i) => schluessel.indexOf(s) !== i))) fehler.push(`Artikel ${s} doppelt`);
