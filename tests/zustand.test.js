@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { neuerZustand, loescheKurs, schluessel, statusVon, setzeStatus, rolleVon, setzeDabei } from '../app/js/zustand.js';
+import { neuerZustand, loescheKurs, schluessel, statusVon, setzeStatus, rolleVon, setzeDabei, setzeRolle } from '../app/js/zustand.js';
 import { starte, ladeZustand, speichereZustand, erstelleAblage } from '../app/js/speicher.js';
 import { neuerKurs } from '../app/js/kurs.js';
 
@@ -119,4 +119,19 @@ test('Ausschalten vergisst die Rolle, Einschalten nimmt den jetzigen Status', ()
   z.kurse[0] = setzeDabei(setzeDabei(z.kurse[0], false), true);
   assert.equal(z.kurse[0].tl, true);
   assert.equal(rolleVon(z, z.kurse[0]), 'assistenz');
+});
+test('gewählte Rolle gilt nur für den Kurs und übersteht den Statuswechsel', () => {
+  let z = mitKurs();
+  const vorher = JSON.stringify(z.kurse[0]);
+  const neu = setzeRolle(z.kurse[0], 'assistenz');
+  assert.equal(JSON.stringify(z.kurse[0]), vorher);
+  z.kurse[0] = neu;
+  assert.equal(rolleVon(z, z.kurse[0]), 'assistenz');
+  assert.equal(statusVon(z, 'owd'), 'abnahme');
+  z = setzeStatus(z, 'owd', 'aus');
+  assert.equal(rolleVon(z, z.kurse[0]), 'assistenz');
+});
+test('Austragen vergisst die gewählte Rolle', () => {
+  const k = setzeDabei(setzeRolle(mitKurs().kurse[0], 'assistenz'), false);
+  assert.equal('rolle' in k, false);
 });

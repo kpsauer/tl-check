@@ -10,7 +10,8 @@ import { kurz } from '../datum.js';
 import { verschiebeTheorie, startDatum } from '../termine.js';
 import { bloeckeVon, stand, fortschritt, naechsterTeil, setzeHaken, alleHaken, setzeDatum, kursName, speichereBearbeitung, komplett, folgeSatz, abdruckListe, badgesVon, eigeneBadges, BADGES } from '../kurs.js';
 import { abweichungen, warnungen, ignoriere, uebernimm, setzeZurueck, weichtAb } from '../abweichung.js';
-import { loescheKurs } from '../zustand.js';
+import { loescheKurs, rolleVon, setzeDabei, setzeRolle } from '../zustand.js';
+import { darfAustragen } from '../ui/austragen.js';
 import { kopieVorher } from './einstellungen.js';
 
 export function zeige(host, ctx, { id }) {
@@ -30,6 +31,10 @@ export function zeige(host, ctx, { id }) {
     <div id="editor" hidden></div>
     <div id="ansicht">
       <div class="karte hinweis" id="fehlt" hidden>Dieser Kurs steht nicht mehr auf der Webseite.</div>
+      <div class="karte" id="rolle">
+        <label class="dabei"><span>Ich bin dabei</span><input type="checkbox" class="schalter klein-s" id="dabei"></label>
+        <div class="wahl segmente" role="radiogroup" aria-label="Rolle">${[['tl', 'TL'], ['assistenz', 'Assistenz']].map(([w, n]) => `<label><input type="radio" name="rolle" value="${w}"><span>${n}</span></label>`).join('')}</div>
+      </div>
       <div id="naechst"></div>
       <h2>Alle Abschnitte</h2>
       <div id="teile"></div>
@@ -78,6 +83,9 @@ export function zeige(host, ctx, { id }) {
     q('#badges').innerHTML = badgesVon(k).map(b => `<span class="pill">${esc(b.name)}</span>`).join('');
     q('#info').hidden = !(t.info.an && t.info.text);
     q('#info p').textContent = t.info.text;
+    q('#dabei').checked = !!k.tl;
+    q('#rolle .segmente').hidden = !k.tl;
+    host.querySelectorAll('[name="rolle"]').forEach(r => r.checked = r.value === rolleVon(ctx.zustand, k));
     const { teil, aeltere } = naechsterTeil(k, t, ctx.heute()), [ok, alle] = fortschritt(k, t);
     const balken = `<div class="balken ${komplett(ok, alle) ? 'komplett' : ''}"><i style="width:${alle ? 100 * ok / alle : 0}%"></i></div><div class="klein" style="margin-top:4px">Kurs: ${ok} von ${alle}</div>`;
     q('#naechst').innerHTML = teil
@@ -207,10 +215,20 @@ export function zeige(host, ctx, { id }) {
   });
   q('#ansicht').addEventListener('change', async e => {
     const el = e.target;
-    if (el.dataset.alle) {
+    // in einem anderen Fenster gelöscht, auch während einer Rückfrage
+    const weg = () => !kurs() && (location.replace('#/kurse'), true);
+    if (weg()) return;
+    if (el.id === 'dabei') {
+      const ok = el.checked || await darfAustragen(ctx.zustand, id);
+      if (weg()) return;
+      if (ok) aendere(k => setzeDabei(k, el.checked));
+    } else if (el.name === 'rolle') aendere(k => setzeRolle(k, el.value));
+    else if (el.dataset.alle) {
       const bid = el.dataset.alle, an = el.checked;
       const titel = bloeckeVon(kurs(), typ()).find(b => b.id === bid).titel;
-      if (an || await frage('Haken entfernen?', `Alle Haken in "${titel}" werden entfernt.`)) aendere((k, t) => alleHaken(k, t, bid, an));
+      const ok = an || await frage('Haken entfernen?', `Alle Haken in "${titel}" werden entfernt.`);
+      if (weg()) return;
+      if (ok) aendere((k, t) => alleHaken(k, t, bid, an));
     } else if (el.dataset.t) aendere((k, t) => setzeHaken(k, t, el.dataset.t, el.dataset.i, el.checked));
     else return;
     zeichne();

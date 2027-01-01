@@ -244,3 +244,10 @@ test('ohne Seitennummer: verknüpfter manueller Kurs bekommt eine freie Web-Numm
   const k = alles(stand, t(ohne('1'))).kurse[1];
   assert.deepEqual([k.herkunft, k.artikel, k.nr, 'webNr' in k], ['web', '1', 4, false]);
 });
+test('erneutes Einlesen erhält dabei und Rolle', () => {
+  const stand = z(eingelesen({ tl: true, rolle: 'assistenz' }));
+  const neu = alles(stand, t(web({ nr: 2, termine: { ...D, pool: '2027-02-18' } })));
+  assert.equal(neu.kurse[0].nr, 2);
+  assert.equal(neu.kurse[0].tl, true);
+  assert.equal(neu.kurse[0].rolle, 'assistenz');
+});

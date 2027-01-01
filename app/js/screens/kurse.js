@@ -6,7 +6,7 @@ import { kurz } from '../datum.js';
 import { bloeckeVon, fortschritt, kursJahr, angezeigtesJahr, ersterTermin, kursName, gruppe, komplett, nurSichtbareTermine, badgesVon } from '../kurs.js';
 import { warnungen } from '../abweichung.js';
 import { rolleVon, setzeDabei } from '../zustand.js';
-import { frage } from '../ui/popup.js';
+import { darfAustragen } from '../ui/austragen.js';
 import { erinnern } from '../sicherung.js';
 import { leer } from '../ui/leer.js';
 import { pruefeAbgleich } from '../abgleich.js';
@@ -101,16 +101,9 @@ export function zeige(host, ctx) {
     if (v) { setze('jahr', v); setze('jahrIm', Number(ctx.heute().slice(0, 4))); box.classList.remove('offen'); zeichne(); }
   };
   q('.pillen').onclick = e => { const f = e.target.closest('button')?.dataset.f; if (f) { setze('filter', f); zeichne(); } };
-  const NAME = { tl: 'TL', assistenz: 'Assistenz' };
-  // Austragen vergisst eine festgehaltene Rolle. Nachfragen nur, wenn sie nicht von selbst wiederkäme.
-  async function darfAustragen(id) {
-    const z = ctx.zustand, k = z.kurse.find(x => x.id === id), dann = rolleVon(z, setzeDabei(k, false));
-    return !k.rolle || k.rolle === dann || frage('Rolle vergessen?',
-      `Bei diesem Kurs ist "${NAME[k.rolle]}" gespeichert. Trägst du dich aus und wieder ein, gilt "${NAME[dann]}".`, { ok: 'Austragen' });
-  }
   host.onchange = async e => {
     if (e.target === nur) setze('nurMeine', nur.checked);
-    else if (e.target.dataset.id && (e.target.checked || await darfAustragen(e.target.dataset.id))) ctx.aendere(z => { z.kurse = z.kurse.map(k => k.id === e.target.dataset.id ? setzeDabei(k, e.target.checked) : k); });
+    else if (e.target.dataset.id && (e.target.checked || await darfAustragen(ctx.zustand, e.target.dataset.id))) ctx.aendere(z => { z.kurse = z.kurse.map(k => k.id === e.target.dataset.id ? setzeDabei(k, e.target.checked) : k); });
     zeichne();
   };
   zeichne();

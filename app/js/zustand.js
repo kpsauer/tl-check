@@ -49,3 +49,6 @@ export function setzeDabei(kurs, an) {
   const { rolle, ...rest } = kurs;
   return an ? { ...kurs, tl: true } : { ...rest, tl: false };
 }
+
+// Von Hand gewählt in den Kursdetails, gilt nur für diesen Kurs
+export const setzeRolle = (kurs, rolle) => ({ ...kurs, rolle });
