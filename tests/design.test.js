@@ -91,3 +91,10 @@ test('Je Kurstyp ohne vergangenen Kurs zeigt einen Platzhalter', () => {
   assert.ok(leer.indexOf('Ziel: 2') > leer.indexOf('id="weitere"'));
   assert.doesNotMatch(typenKarte({ sofort: [{ ...t, tl: 1 }], weitere: [] }, false), /class="leer"/);
 });
+
+// .zeile span setzt min-width:0, die Regel für die Pille muss stärker sein
+test('die Pille unter TL ist rund, nicht oval', () => assert.match(regel('.wahl label span'), /min-width:32px/));
+
+// 1.6.2, Mockup r32: A und V2
+test('in Meine Kurstypen haben die Werte 10 px Luft je Seite', () => assert.match(regel('.typstatus .wahl label span'), /padding-left:10px;padding-right:10px/));
+test('die Pille in den Kennzahlen ist durchscheinend wie "Alle anzeigen"', () => assert.match(regel('.kz .wahl'), /--daumen:var\(--kz-hell\)/));

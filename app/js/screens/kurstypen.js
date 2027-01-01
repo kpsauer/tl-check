@@ -1,9 +1,9 @@
-// Meine Kurstypen: je Typ Abnahme, Assistenz oder Aus
+// Meine Kurstypen: je Typ TL (gespeichert als abnahme), Assistenz oder Aus
 import { esc, nav, PFAD_EINSTELLUNGEN } from '../ui/html.js';
 import { statusVon, setzeStatus } from '../zustand.js';
 import { listenstand, LISTENHINWEIS } from '../kurs.js';
 
-const WAHL = [['abnahme', 'Abnahme'], ['assistenz', 'Assistenz'], ['aus', 'Aus']];
+const WAHL = [['abnahme', 'TL'], ['assistenz', 'Assistenz'], ['aus', 'Aus']];
 
 const typzeile = (z, t) => `<div class="zeile typstatus stand s-${listenstand(t)}" role="radiogroup" aria-label="${esc(t.name)}"><span>${esc(t.name)}${LISTENHINWEIS[listenstand(t)] ? `<span class="unter">${LISTENHINWEIS[listenstand(t)]}</span>` : ''}</span><div class="wahl">${
   WAHL.map(([w, n]) => `<label><input type="radio" name="s-${esc(t.id)}" value="${w}" data-typ="${esc(t.id)}" ${statusVon(z, t.id) === w ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></div>`;

@@ -10,6 +10,7 @@ import { legeKopieAn, kopien, wiederherstellen } from './kopien.js';
 import { icon } from './icons.js';
 import { leereEsc } from './ui/blatt.js';
 import { melde } from './ui/popup.js';
+import { starteDaumen } from './ui/daumen.js';
 import { esc } from './ui/html.js';
 import { zeigeRettung } from './rettung.js';
 import * as kurse from './screens/kurse.js';
@@ -43,6 +44,7 @@ async function los() {
     () => kanal?.postMessage('neu'));
 
   const router = erstelleRouter({ lies: () => location.hash, setze: h => { location.hash = h; }, zeige: () => zeigeRoute() });
+  starteDaumen();
   const testleiste = UMGEBUNG.test ? await import('./testleiste.js') : null;
   const ctx = {
     repo,
