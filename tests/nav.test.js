@@ -21,3 +21,8 @@ test('jede Stufe hat ihren eigenen Zurück-Pfeil, dazwischen steht nichts', () =
   for (const link of [erster, zweiter]) assert.ok(link.includes(icon('zurueck', 18)), link);
   assert.equal(html.slice(html.indexOf(erster) + erster.length, html.indexOf(zweiter)), '');
 });
+
+test('ein zusätzlicher Knopf steht vor Hell/Dunkel', () => {
+  const html = nav({ extra: '<i id="x"></i>' });
+  assert.ok(html.indexOf('id="x"') > -1 && html.indexOf('id="x"') < html.indexOf('id="theme"'));
+});

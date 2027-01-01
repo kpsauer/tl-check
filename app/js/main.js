@@ -19,8 +19,9 @@ import * as grundlisten from './screens/grundlisten.js';
 import * as einstellungen from './screens/einstellungen.js';
 import * as kurstypen from './screens/kurstypen.js';
 import * as einlesen from './screens/einlesen.js';
+import * as kennzahlen from './screens/kennzahlen.js';
 
-const SCREENS = { kurse, kurs, neu, grundlisten, kurstypen, einstellungen, einlesen };
+const SCREENS = { kurse, kurs, neu, grundlisten, kurstypen, einstellungen, einlesen, kennzahlen };
 const app = document.getElementById('app');
 
 function fehler(text) {

@@ -1,5 +1,5 @@
 // BUILD muss gleich APP_VERSION sein: nur eine geänderte sw.js löst ein Update aus.
-const BUILD = '1.4.2';
+const BUILD = '1.5.0';
 importScripts('js/version.js');
 // Präfix, weil sich alle Apps auf github.io einen Origin teilen können
 const PRAEFIX = 'tlcheck-shell-v';
@@ -19,9 +19,11 @@ const SHELL = [
   'data/termine.json',
   'js/abgleich.js',
   'js/abweichung.js',
+  'js/beispiel.js',
   'js/datum.js',
   'js/einlesen.js',
   'js/icons.js',
+  'js/kennzahlen.js',
   'js/kopien.js',
   'js/kurs.js',
   'js/main.js',
@@ -30,6 +32,7 @@ const SHELL = [
   'js/screens/einlesen.js',
   'js/screens/einstellungen.js',
   'js/screens/grundlisten.js',
+  'js/screens/kennzahlen.js',
   'js/screens/kurs.js',
   'js/screens/kurse.js',
   'js/screens/kurstypen.js',
@@ -44,7 +47,9 @@ const SHELL = [
   'js/ui/blatt.js',
   'js/ui/datumsrad.js',
   'js/ui/editor.js',
+  'js/ui/grafik.js',
   'js/ui/html.js',
+  'js/ui/kennzeile.js',
   'js/ui/leer.js',
   'js/ui/popup.js',
   'js/ui/typwahl.js',

@@ -1,5 +1,5 @@
 // Kleiner Hash-Router. Kein DOM-Zugriff beim Laden, damit node ihn testen kann.
-const SCREENS = ['kurse', 'kurs', 'neu', 'grundlisten', 'kurstypen', 'einstellungen', 'einlesen'];
+const SCREENS = ['kurse', 'kurs', 'neu', 'grundlisten', 'kurstypen', 'einstellungen', 'einlesen', 'kennzahlen'];
 
 export function route(hash) {
   const [name, id] = String(hash || '').replace(/^#\/?/, '').split('?')[0].split('/');

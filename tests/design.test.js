@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { zahl, chevron } from '../app/js/ui/html.js';
+import { typenKarte } from '../app/js/screens/kennzahlen.js';
 
 const code = f => readFileSync(new URL(`../app/${f}`, import.meta.url), 'utf8');
 const css = code('css/app.css').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -45,7 +46,7 @@ test('zahl baut den Chip', () => {
 test('chevron ist der Pfeil nach rechts', () => assert.match(chevron(), /^<span class="chev"><svg[^>]*>.*points="9 18 15 12 9 6"/));
 
 test('jede aufklappbare Zeile hat das Chevron', () => {
-  for (const f of ['screens/kurse.js', 'screens/kurs.js', 'screens/grundlisten.js', 'ui/abgleichkarte.js']) {
+  for (const f of ['screens/kurse.js', 'screens/kurs.js', 'screens/grundlisten.js', 'ui/abgleichkarte.js', 'screens/kennzahlen.js', 'ui/kennzeile.js']) {
     const alle = code(`js/${f}`).match(/<summary[^>]*>.{0,12}/g) ?? [];
     assert.ok(alle.length, f);
     for (const s of alle) assert.ok(s.includes('${chevron()}'), `${f}: ${s}`);
@@ -62,3 +63,31 @@ test('mehrzeilige Eingaben haben mindestens 16 px', () => assert.match(regel('te
 test('Kopfknopf hat die Knopf-Rundung aus Runde 27', () => assert.match(regel('.kopfknopf'), /border-radius:var\(--rund-knopf\)/));
 test('die Segmente lassen den Kurstyp-Namen Platz', () => assert.match(regel('.wahl span'), /padding:var\(--abstand-2\) var\(--abstand-1\)/));
 test('drei Knöpfe passen auch auf 360 px in die Karte', () => assert.match(regel('.drei .btn'), /font-size:var\(--text-s\)/));
+
+test('die Farben der Kennzahlen gibt es hell und dunkel', () => {
+  for (const name of ['verlauf', 'fg', 'tl', 'as', 'punkte', 'warn']) {
+    assert.match(HELL, new RegExp(`--kz-${name}:`), `hell ${name}`);
+    assert.match(DUNKEL, new RegExp(`--kz-${name}:`), `dunkel ${name}`);
+  }
+});
+
+test('Kalender und freie Wochenenden bekommen die Kurse aller Jahre', () => {
+  const s = code('js/screens/kennzahlen.js');
+  assert.match(s, /kalenderHtml\(alle, j, heute\)/);
+  assert.match(s, /freieWochenenden\(liste, heute, alle\)/);
+});
+
+test('Liegengeblieben sieht bei 0 aus wie die anderen Zeilen', () => {
+  assert.doesNotMatch(css, /leer-null/);
+  assert.match(code('js/screens/kennzahlen.js'), /offen \? 'warnt' : ''/);
+});
+
+test('Je Kurstyp ohne vergangenen Kurs zeigt einen Platzhalter', () => {
+  const t = { typ: 'nx', kurz: 'NX', tl: 0, assistenz: 0 };
+  const leer = typenKarte({ sofort: [], weitere: [t] }, false);
+  assert.match(leer, /class="leer"/);
+  assert.match(leer, /Noch keine Erfahrung/);
+  // Legende und Ziel gehören zu den Bögen, ohne sie stehen sie nur im zugeklappten Teil
+  assert.ok(leer.indexOf('Ziel: 2') > leer.indexOf('id="weitere"'));
+  assert.doesNotMatch(typenKarte({ sofort: [{ ...t, tl: 1 }], weitere: [] }, false), /class="leer"/);
+});

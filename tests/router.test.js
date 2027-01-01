@@ -38,3 +38,6 @@ test('während der Rückfrage wird nicht doppelt gefragt', async () => {
 test('Meine Kurstypen hat eine eigene Adresse', () => {
   assert.deepEqual(route('#/kurstypen'), { screen: 'kurstypen', id: null });
 });
+test('Kennzahlen hat eine eigene Adresse', () => {
+  assert.deepEqual(route('#/kennzahlen'), { screen: 'kennzahlen', id: null });
+});

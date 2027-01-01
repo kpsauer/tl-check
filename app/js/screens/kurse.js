@@ -10,9 +10,12 @@ import { frage } from '../ui/popup.js';
 import { erinnern } from '../sicherung.js';
 import { leer } from '../ui/leer.js';
 import { pruefeAbgleich } from '../abgleich.js';
+import { eintraege, imJahr as nurJahr } from '../kennzahlen.js';
+import { kennzeile } from '../ui/kennzeile.js';
+import { fuelle } from '../ui/grafik.js';
 
 // bleibt beim Neuzeichnen und beim Zurückkommen aus einem Kurs so, wie zuletzt gesetzt
-let fertigAuf = false;
+let fertigAuf = false, kennAuf = false;
 
 export function zeige(host, ctx) {
   host.innerHTML = `${nav({ zahnrad: true })}
@@ -20,6 +23,7 @@ export function zeige(host, ctx) {
     <a class="karte hinweis klein" id="sichern-hinweis" href="#/einstellungen" hidden></a>
     <a class="karte hinweis klein" id="listen-hinweis" href="#/grundlisten" hidden>Neue Vorlagen aus dem Repo. Ansehen</a>
     <div class="raeder" id="jahrrad"><div class="rad"></div></div>
+    <div id="kennzeile"></div>
     <div class="pillen"></div><div class="liste"></div>
     <a class="btn" id="neu" href="#/neu">${icon('plus', 18)} Kurs manuell</a>`;
   const q = s => host.querySelector(s);
@@ -43,6 +47,8 @@ export function zeige(host, ctx) {
     q('.jahr').disabled = !waehlbar;
     if (!waehlbar) box.classList.remove('offen');
     const imJahr = alleKurse().filter(k => kursJahr(k, ctx.heute()) === j && (!nurMeine || k.tl));
+    // Filter und "nur meine" wirken hier nicht
+    q('#kennzeile').innerHTML = kennzeile(nurJahr(eintraege(z, ctx.heute()), j), kennAuf);
     const typen = z.typen.filter(t => imJahr.some(k => k.typ === t.id));
     // ein Filter, zu dem es gerade nichts gibt, zeigt alles, bleibt aber gemerkt
     const filter = typen.some(t => t.id === z.einstellungen.filter) ? z.einstellungen.filter : 'alle';
@@ -77,6 +83,7 @@ export function zeige(host, ctx) {
       <label class="tl"><span>${rolleVon(z, k) === 'assistenz' ? 'Ich assistiere' : 'Ich bin TL'}</span><input type="checkbox" class="schalter" data-id="${esc(k.id)}" ${k.tl ? 'checked' : ''}></label></div>`;
   }
 
+  q('#kennzeile').addEventListener('toggle', e => { kennAuf = e.target.open; if (kennAuf) fuelle(e.target); }, true);
   // toggle steigt nicht auf, deshalb in der Capture-Phase
   q('.liste').addEventListener('toggle', e => { fertigAuf = e.target.open; }, true);
   q('.liste').addEventListener('click', e => {
