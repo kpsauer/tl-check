@@ -315,6 +315,7 @@ details.karte.block summary .titel{line-height:1.3}
 .kz-sym{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--kf);color:var(--kz-in-farbe)}
 .kz-zahl{font-size:var(--text-titel);font-weight:800;color:var(--kf)}
 .kz-gitter{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--abstand-2);justify-items:center}
+.kz-gitter+#weitere{margin-top:var(--abstand-2)}
 .kz-alle{display:block;width:100%;min-height:44px;margin-top:var(--abstand-2);border:0;border-radius:var(--rund-knopf);background:var(--kz-hell);color:var(--fg);font:inherit;font-weight:600;cursor:pointer}
 .kz-pass{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--abstand-3);text-align:center;font-size:var(--text-xs)}
 .kz-stempel{display:grid;place-content:center;width:62px;height:62px;margin:0 auto var(--abstand-1);border-radius:50%;font-weight:800;font-size:var(--text-s);color:var(--kz-stempel)}

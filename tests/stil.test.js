@@ -52,3 +52,31 @@ test('ein anderes Fenster übernimmt auch die Darstellung', () => {
   const s = readFileSync(new URL('../app/js/main.js', import.meta.url), 'utf8');
   assert.match(s, /kanal\.onmessage = async \(\) => \{ await ablage\.neuLesen\(\); wendeDarstellungAn\(\);/);
 });
+
+// 1.7.1: das Skript im Kopf läuft vor main.js, hier mit eigenem Browser-Ersatz
+function ersterAnstrich(speicher, dunkel) {
+  const code = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
+  const doc = { documentElement: { dataset: {} }, querySelector: () => meta }, meta = { content: '#0f2233' };
+  new Function('document', 'localStorage', 'matchMedia', code)(doc, { getItem: k => speicher[k] ?? null }, () => ({ matches: dunkel }));
+  return { ...doc.documentElement.dataset, leiste: meta.content };
+}
+
+test('erster Anstrich: wie das Gerät ist bei dunklem Gerät sofort dunkel', () => {
+  assert.equal(ersterAnstrich({}, true).theme, 'dunkel');
+  assert.equal(ersterAnstrich({}, false).theme, 'hell');
+  assert.equal(ersterAnstrich({ 'tlc-thema': 'hell' }, true).theme, 'hell');
+});
+
+test('erster Anstrich: die Statusleiste passt zum Stil', () => {
+  const meer = { 'tlc-stil': 'meerblau' };
+  assert.equal(ersterAnstrich(meer, false).leiste, '#edf6f9');
+  assert.equal(ersterAnstrich(meer, true).leiste, '#03111c');
+  assert.equal(ersterAnstrich({ ...meer, 'tlc-thema': 'hell' }, true).leiste, '#edf6f9');
+  assert.equal(ersterAnstrich({}, true).leiste, '#0f2233');
+});
+
+test('Je Kurstyp: zwischen den beiden Gittern derselbe Abstand wie innen', () => {
+  const css = readFileSync(new URL('../app/css/app.css', import.meta.url), 'utf8');
+  const innen = css.match(/\.kz-gitter\{[^}]*gap:([^;}]+)/)[1];
+  assert.equal(css.match(/\.kz-gitter\+#weitere\{margin-top:([^;}]+)/)?.[1], innen);
+});

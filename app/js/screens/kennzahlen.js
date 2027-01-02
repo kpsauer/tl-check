@@ -118,6 +118,8 @@ export function zeige(host, ctx) {
       const v = Number(e.target.dataset.v);
       if (vorschau) vorschauJahr = v;
       waehleJahr(v, { vorschau, ctx });
+      // sonst hält der ESC-Stapel das alte Rad noch für offen
+      box.classList.remove('offen');
       zeichne();
     } else if (e.target.closest('.kz-alle')) {
       const knopf = e.target.closest('.kz-alle'), rest = wurzel.querySelector('#weitere');

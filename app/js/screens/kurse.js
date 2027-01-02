@@ -49,6 +49,7 @@ export function zeige(host, ctx) {
     const imJahr = alleKurse().filter(k => kursJahr(k, ctx.heute()) === j && (!nurMeine || k.tl));
     // Filter und "nur meine" wirken hier nicht
     q('#kennzeile').innerHTML = kennzeile(nurJahr(eintraege(z, ctx.heute()), j), kennAuf);
+    if (kennAuf) q('#kennzeile').querySelectorAll('.kappe').forEach(e => { e.style.animationName = 'none'; });
     const typen = z.typen.filter(t => imJahr.some(k => k.typ === t.id));
     // ein Filter, zu dem es gerade nichts gibt, zeigt alles, bleibt aber gemerkt
     const filter = typen.some(t => t.id === z.einstellungen.filter) ? z.einstellungen.filter : 'alle';
@@ -83,7 +84,8 @@ export function zeige(host, ctx) {
       <label class="tl"><span>${rolleVon(z, k) === 'assistenz' ? 'Ich assistiere' : 'Ich bin TL'}</span><input type="checkbox" class="schalter" data-id="${esc(k.id)}" ${k.tl ? 'checked' : ''}></label></div>`;
   }
 
-  q('#kennzeile').addEventListener('toggle', e => { kennAuf = e.target.open; if (kennAuf) fuelle(e.target); }, true);
+  // auch ein neu gezeichnetes offenes details meldet toggle, gefüllt wird nur beim Aufklappen
+  q('#kennzeile').addEventListener('toggle', e => { const neu = e.target.open && !kennAuf; kennAuf = e.target.open; if (neu) fuelle(e.target); }, true);
   // toggle steigt nicht auf, deshalb in der Capture-Phase
   q('.liste').addEventListener('toggle', e => { fertigAuf = e.target.open; }, true);
   q('.liste').addEventListener('click', e => {
