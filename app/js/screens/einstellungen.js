@@ -7,6 +7,7 @@ import { icon } from '../icons.js';
 import { fmt } from '../datum.js';
 import { exportiere, importiere, merkeExport, ausDatei } from '../sicherung.js';
 import { UMGEBUNG } from '../umgebung.js';
+import { effektiverStil, wendeStilAn } from '../thema.js';
 
 const anzahl = n => `${n} ${n === 1 ? 'Kurs' : 'Kurse'}`;
 const wann = iso => {
@@ -32,10 +33,14 @@ export async function kopieVorher(ctx, anlass, titel = 'Import abgebrochen') {
 
 export function zeige(host, ctx) {
   const z = ctx.zustand;
+  host.className = 'einst';
   host.innerHTML = `${nav({ zurueck: { href: '#/kurse', text: 'Kurse' } })}
     <div class="kopf"><h1>Einstellungen</h1></div>
     <div class="karte menuekarte">${[['grundlisten', 'Vorlagen je Kurstyp'], ['kurstypen', 'Meine Kurstypen'], ['einlesen', 'Kurse einlesen']]
       .map(([ziel, name]) => `<a class="zeile menue" href="#/${ziel}"><span>${name}</span>${icon('rechts', 18)}</a>`).join('')}</div>
+    <h2>Darstellung</h2>
+    <div class="karte"><div class="wahl segmente" role="radiogroup" aria-label="Darstellung">${[['klassisch', 'Klassisch'], ['meerblau', 'Meerblau']]
+      .map(([wert, name]) => `<label><input type="radio" name="stil" value="${wert}" ${effektiverStil(z.einstellungen.stil) === wert ? 'checked' : ''}><span>${name}</span></label>`).join('')}</div></div>
     <h2>Sommerhalbjahr (Pool mittwochs)</h2>
     <div class="karte sommer"><div id="von" data-label="Ab"></div><div id="bis" data-label="Bis"></div><div class="klein hinweistext">Gilt für neu vorbelegte Termine. Bestehende Kurse bleiben.</div></div>
     <h2>Sicherung</h2>
@@ -63,6 +68,9 @@ export function zeige(host, ctx) {
       }
     };
   }).catch(() => {});
+
+  for (const radio of host.querySelectorAll('[name=stil]'))
+    radio.onchange = () => { ctx.aendere(n => { n.einstellungen.stil = radio.value; }); wendeStilAn(radio.value); };
 
   const jahr = ctx.heute().slice(0, 4);
   for (const feld of ['von', 'bis'])

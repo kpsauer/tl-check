@@ -98,3 +98,31 @@ test('die Pille unter TL ist rund, nicht oval', () => assert.match(regel('.wahl 
 // 1.6.2, Mockup r32: A und V2
 test('in Meine Kurstypen haben die Werte 10 px Luft je Seite', () => assert.match(regel('.typstatus .wahl label span'), /padding-left:10px;padding-right:10px/));
 test('die Pille in den Kennzahlen ist durchscheinend wie "Alle anzeigen"', () => assert.match(regel('.kz .wahl'), /--daumen:var\(--kz-hell\)/));
+
+// KP14, Mockup r34: zweites Theme Meerblau
+const MEER = block(':root[data-stil=meerblau]'), MEER_D = block(':root[data-stil=meerblau][data-theme=dunkel]');
+
+test('Meerblau hat seine Farben hell und dunkel', () => {
+  for (const n of ['bg', 'surface', 'fg', 'fg-2', 'akzent', 'akzent-weich', 'rand', 'spur', 'chip-blau-bg', 'chip-blau-fg']) {
+    assert.match(MEER, new RegExp(`--${n}:#`), `hell ${n}`);
+    assert.match(MEER_D, new RegExp(`--${n}:#`), `dunkel ${n}`);
+  }
+});
+test('Meerblau lässt die Signalfarben wie sie sind', () => {
+  for (const b of [MEER, MEER_D]) assert.doesNotMatch(b, /--(gut|warn|gefahr|chip-gelb-bg|chip-gruen-bg):/);
+});
+test('die zusätzlichen Kacheln sind nur hell im Verlauf', () => {
+  const s = regeln.filter(([s, d]) => /kzeile|#rolle|#info|\.einst \.karte/.test(s) && /background:var\(--kz-verlauf\)/.test(d)).map(([s]) => s);
+  assert.ok(s.length);
+  for (const sel of s.flatMap(x => x.split(/,(?![^()]*\))/))) assert.match(sel, /data-theme=hell/);
+});
+
+const KLASSIK = block(':root:not([data-stil=meerblau]) .kz'), KLASSIK_D = block(':root[data-theme=dunkel]:not([data-stil=meerblau]) .kz');
+
+test('Klassisch hat eigene Kennzahlen-Farben, TL dunkler als Assistenz', () => {
+  for (const b of [KLASSIK, KLASSIK_D]) for (const n of ['verlauf', 'fg', 'flaeche', 'tl', 'as', 'zurueck']) assert.match(b, new RegExp(`--kz-${n}:#`), n);
+  assert.match(KLASSIK, /--kz-tl:#1e40af;--kz-as:#60a5fa/);
+  assert.match(KLASSIK_D, /--kz-tl:#2563eb;--kz-as:#60a5fa/);
+});
+
+test('Klassisch: das Symbol der leeren Kennzahlen ist blau', () => assert.match(regel(':root:not([data-stil=meerblau]) .kz .leer .kreis'), /color:var\(--akzent\)/));

@@ -3,7 +3,7 @@ import './version.js';
 import { UMGEBUNG } from './umgebung.js';
 import { route, erstelleRouter } from './router.js';
 import { starte, idbAdapter, erstelleAblage, ladeGrundlisten } from './speicher.js';
-import { wendeThemaAn } from './thema.js';
+import { wendeThemaAn, wendeStilAn } from './thema.js';
 import { heute, tagWaechter } from './datum.js';
 import { zieheBasisNach } from './abgleich.js';
 import { legeKopieAn, kopien, wiederherstellen } from './kopien.js';
@@ -55,8 +55,12 @@ async function los() {
     wiederherstelle: zeit => ablage.tausche(z => wiederherstellen(adapter, z, zeit, new Date())),
     heute: () => testleiste?.testHeute() || heute(),
     verlassenErlaubt: (fn, istGeaendert) => router.verlassenErlaubt(fn, istGeaendert),
-    neuLaden: () => { wendeThemaAn(ablage.zustand.einstellungen.thema); zeigeRoute(); },
+    neuLaden: () => { wendeDarstellungAn(); zeigeRoute(); },
   };
+  function wendeDarstellungAn() {
+    wendeThemaAn(ablage.zustand.einstellungen.thema);
+    wendeStilAn(ablage.zustand.einstellungen.stil);
+  }
   function zeigeRoute(vonAussen = false) {
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
     leereEsc();
@@ -83,14 +87,14 @@ async function los() {
   addEventListener('beforeunload', e => { if (router.ungespeichert()) e.preventDefault(); });
   // ein offener Dialog, Editor oder neuer Kurs wird nicht neu gezeichnet
   const beschaeftigt = () => document.querySelector('dialog[open], #leiste:not([hidden])') || ['neu', 'einlesen'].includes(route(location.hash).screen);
-  if (kanal) kanal.onmessage = async () => { await ablage.neuLesen(); if (!beschaeftigt()) zeigeRoute(true); };
+  if (kanal) kanal.onmessage = async () => { await ablage.neuLesen(); wendeDarstellungAn(); if (!beschaeftigt()) zeigeRoute(true); };
   const pruefeTag = tagWaechter(() => heute(), beschaeftigt, () => zeigeRoute());
   const wennSichtbar = () => { if (!document.hidden) pruefeTag(); };
   document.addEventListener('visibilitychange', wennSichtbar);
   setInterval(wennSichtbar, 60000); // bleibt die App über Mitternacht offen
 
   testleiste?.zeigeTestleiste(ctx);
-  wendeThemaAn(ablage.zustand.einstellungen.thema);
+  wendeDarstellungAn();
   zeigeRoute();
 }
 

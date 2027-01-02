@@ -23,6 +23,7 @@ function formStimmt(z) {
   return liste(z.kurse, k => kurs(k, ids)) && new Set(z.kurse.map(k => k.id)).size === z.kurse.length && objekt(z.berechtigt)
     && (z.status === undefined || (objekt(z.status) && Object.values(z.status).every(s => STATUS.includes(s)))) && liste(z.geloescht, text) && objekt(z.quellen)
     && objekt(e) && [e.von, e.bis].every(x => text(x) && /^\d\d-\d\d$/.test(x)) && text(e.thema) && text(e.filter)
+    && (e.stil === undefined || ['klassisch', 'meerblau'].includes(e.stil))
     && (e.export === undefined || (objekt(e.export) && /^\d{4}-\d{2}-\d{2}$/.test(e.export.am) && Number.isFinite(e.export.abdruck)));
 }
 

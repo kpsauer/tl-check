@@ -1,5 +1,5 @@
 // BUILD muss gleich APP_VERSION sein: nur eine geänderte sw.js löst ein Update aus.
-const BUILD = '1.6.2';
+const BUILD = '1.7.0';
 importScripts('js/version.js');
 // Präfix, weil sich alle Apps auf github.io einen Origin teilen können
 const PRAEFIX = 'tlcheck-shell-v';
